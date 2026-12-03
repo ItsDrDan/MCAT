@@ -1,0 +1,15 @@
+{
+  "title": "MCAT Study Hub",
+  "author": "Dr. Dan (ItsDrDan)",
+  "course": "MCAT",
+  "description": "MCAT practice hub with its own question bank.",
+  "status": "working",
+  "display": false,
+  "kind": "not a study game: keep off the Study Hub and the FCC-Chem/tools catalog",
+  "provides": [
+    {
+      "what": "MCAT question bank in chunks with offline support",
+      "where": "data/bank/*.js, sw.js"
+    }
+  ]
+}
