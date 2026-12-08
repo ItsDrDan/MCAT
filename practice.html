@@ -709,9 +709,9 @@ function showDrill(){
   pRestore(ps);
   const root=stage.querySelector(".opts");
   wireOptions(root,oi=>{chosen=oi;$("#chk").disabled=false;});
-  $("#skip").onclick=()=>{drillI++;showDrill();};
+  $("#skip").onclick=()=>{drillI++;showDrill();toStage();};
   $("#chk").onclick=()=>{
-    if(root.dataset.locked){drillI++;showDrill();return;}
+    if(root.dataset.locked){drillI++;showDrill();toStage();return;}
     if(chosen===null)return; const ok=chosen===q.a; reveal(root,q,chosen); record(subj,unit,ok,q,chosen);
     $("#fb").innerHTML=feedbackHTML(q,ok,order,chosen); $("#chk").textContent="Next question →"; $("#skip").classList.add("hidden");
     if(!ok&&!reviewing){   // a miss: offer one more question on the same unit right away
@@ -719,8 +719,9 @@ function showDrill(){
       $("#sim").onclick=()=>{ const j=drillQ.findIndex((x,k)=>k>drillI&&x.subj===q.subj&&x.unit===q.unit);
         if(j>=0){ const [x]=drillQ.splice(j,1); drillQ.splice(drillI+1,0,x); }
         else { const c=shuffle(Q.filter(x=>x.subj===q.subj&&x.unit===q.unit&&x!==q)); if(c.length) drillQ.splice(drillI+1,0,c[0]); }
-        rotDone=drillI+1; drillI++; showDrill(); };
+        rotDone=drillI+1; drillI++; showDrill(); toStage(); };
     }
+    fbView();
   };
 }
 
@@ -765,13 +766,16 @@ function startPassage(){
   stage.innerHTML=`<h2 style="font-size:22px">Pick a passage</h2>`+groups.map(([s,ps])=>`<div class="sechead">${SECN[s]}</div><div class="modes" style="margin-top:6px">${ps.map(p=>`<button class="mode pickp" data-p="${p.id}"><span class="tag ${p.s}">${SUBJ[p.subj].u[p.unit-1]}</span><b style="margin-top:6px">${p.title}</b>${p.warm?`<span class="mini" style="color:var(--lav-d)">Warm-up · short passage, not used in full-lengths</span>`:""}<span>${p.qs.length} questions${p.s==="cars"?` · ${pWords(p)} words`:""}${S.pdone&&S.pdone[p.id]!=null?` · <b style="color:var(--lav-d)">✓ ${S.pdone[p.id]}/${p.qs.length}</b>`:""}</span></button>`).join("")}</div>`).join("");
   stage.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{curP=P.find(p=>p.id===b.dataset.p);pI=0;pScore=0;pOrder=curP.subj==="cars"?qOrd(curP):shuffle(curP.qs.map((_,i)=>i));showPQ(); toStage();});
 }
-function toStage(){ const y=stage.getBoundingClientRect().top; if(y<0||y>innerHeight*0.35) scrollTo({top:y+scrollY-8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
+/* Next / Check keep the question on screen, also inside Canvas, where this page is one tall frame that never scrolls
+   (games/brand/embed.js ddView; call it straight from the tap). Without ddView the old code runs. */
+function fbView(box){ box=box||stage; const f=box.querySelector("#fb"); if(window.ddView&&f&&f.textContent.trim()) ddView.reveal(f,{keep:box.querySelector(".stem")||box}); }
+function toStage(el){ if(window.ddView){ ddView.toQuestion(el||stage); return; } const y=stage.getBoundingClientRect().top; if(y<0||y>innerHeight*0.35) scrollTo({top:y+scrollY-8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
 function showPQ(){
   const p=curP;
   if(pI>=p.qs.length){
     if(pScore===p.qs.length)award("pass"); (S.pdone||(S.pdone={}))[p.id]=pScore; save(); renderProgress();
     stage.innerHTML=`<img class="pulse" style="float:right;width:120px;height:auto;margin-left:10px" src="${ART}pulse_${pScore===p.qs.length?"victory":pScore>=p.qs.length-1?"correct":"reading"}.webp" alt=""><h2 style="font-size:24px">${p.title}: ${pScore} / ${p.qs.length}</h2><p>${pScore===p.qs.length?"Perfect passage! 🎉":pScore>=p.qs.length-1?"Strong work. Review the one you missed.":"Reread the passage, then try another one."}</p>${mapHTML(p)}<div class="actions"><button class="btn main" id="again">${rotP?"Back to single questions →":carsDrill?"Next passage →":"Another passage"}</button>${carsDrill?'<button class="btn ghost" id="pickP">Pick a passage</button>':""}</div>`;
-    if(rotP){ $("#again").onclick=()=>{rotP=false;showDrill();}; return; }
+    if(rotP){ $("#again").onclick=()=>{rotP=false;showDrill();toStage();}; return; }
     $("#again").onclick=carsDrill?startCarsDrill:startPassage; if(carsDrill)$("#pickP").onclick=startPassage; return;
   }
   const q=p.qs[pOrder[pI]], order=shuffle([0,1,2,3]); let chosen=null; curQ=q;
@@ -784,13 +788,13 @@ function showPQ(){
   ${stemHTML(q)}${optionsHTML(q,order)}
   <div class="actions"><button class="btn main" id="chk" disabled>Check answer</button></div><div id="fb"></div></div></div>`;
   pRestore(ps);
-  $("#backP").onclick=rotP?()=>{rotP=false;showDrill();}:startPassage;
+  $("#backP").onclick=rotP?()=>{rotP=false;showDrill();toStage();}:startPassage;
   const root=stage.querySelector(".opts");
   wireOptions(root,oi=>{chosen=oi;$("#chk").disabled=false;});
   $("#chk").onclick=()=>{
-    if(root.dataset.locked){pI++;showPQ();return;}
+    if(root.dataset.locked){pI++;showPQ();toStage();return;}
     const ok=chosen===q.a; if(ok)pScore++; reveal(root,q,chosen); record(p.subj,p.unit,ok,q,chosen);
-    $("#fb").innerHTML=feedbackHTML(q,ok,order,chosen); $("#chk").textContent=pI+1<p.qs.length?"Next question →":"See results →";
+    $("#fb").innerHTML=feedbackHTML(q,ok,order,chosen); $("#chk").textContent=pI+1<p.qs.length?"Next question →":"See results →"; fbView();
   };
 }
 
@@ -844,9 +848,9 @@ function showTQ(){
   $("#navb").onclick=navModal; $("#kbb").onclick=kbModal;
   stage.querySelectorAll("[data-mk]").forEach(b=>{b.onmousedown=e=>e.preventDefault(); b.onclick=()=>markSel(b.dataset.mk);});
   root.querySelectorAll(".strike").forEach((b,pos)=>b.addEventListener("click",()=>{const a=T.struck[i];const k=a.indexOf(pos);k>=0?a.splice(k,1):a.push(pos);}));
-  stage.querySelectorAll(".dot").forEach(d=>d.onclick=()=>{T.i=+d.dataset.k;showTQ();});
-  $("#prev").onclick=()=>{if(T.i>0){T.i--;showTQ();}};
-  $("#next").onclick=()=>{ if(T.rv){const n=T.rv.find(k=>k>T.i); if(n==null)showReview(); else {T.i=n;showTQ();} return;} if(T.i<T.items.length-1){T.i++;showTQ();}else showReview();};
+  stage.querySelectorAll(".dot").forEach(d=>d.onclick=()=>{T.i=+d.dataset.k;showTQ();toStage();});
+  $("#prev").onclick=()=>{if(T.i>0){T.i--;showTQ();toStage();}};
+  $("#next").onclick=()=>{ if(T.rv){const n=T.rv.find(k=>k>T.i); if(n==null)showReview(); else {T.i=n;showTQ();} toStage(); return;} if(T.i<T.items.length-1){T.i++;showTQ();}else showReview();toStage();};
   $("#flag").onclick=()=>{T.flag[i]=!T.flag[i];showTQ();};
   $("#end").onclick=showReview;
 }
@@ -859,8 +863,8 @@ function showReview(){
   <div class="actions" style="margin-top:4px"><button class="btn ghost" id="rvAll">Review <u>a</u>ll</button><button class="btn alt" id="rvInc" ${blank?"":"disabled"}>Review <u>i</u>ncomplete (${blank})</button><button class="btn alt" id="rvFlag" ${flagged?"":"disabled"}>Review flagged (${flagged}) <span class="mini">Alt+R</span></button></div>
   <div class="dots">${T.items.map((_,k)=>`<button class="dot ${T.ans[k]!==null?"ans":""} ${T.flag[k]?"flag":""}" data-k="${k}">${k+1}</button>`).join("")}</div>
   <div class="actions"><button class="btn main" id="submit"><u>E</u>nd section</button></div>`;
-  stage.querySelectorAll(".dot").forEach(d=>d.onclick=()=>{T.i=+d.dataset.k;showTQ();});
-  const go=(list,name)=>{if(!list.length)return;T.rv=list;T.rvName=name;T.i=list[0];showTQ();};
+  stage.querySelectorAll(".dot").forEach(d=>d.onclick=()=>{T.i=+d.dataset.k;showTQ();toStage();});
+  const go=(list,name)=>{if(!list.length)return;T.rv=list;T.rvName=name;T.i=list[0];showTQ();toStage();};
   $("#rvAll").onclick=()=>go(ix(()=>true),"all");
   $("#rvInc").onclick=()=>go(ix(k=>T.ans[k]===null),"incomplete");
   $("#rvFlag").onclick=()=>go(ix(k=>T.flag[k]),"flagged");
@@ -1241,10 +1245,10 @@ function gymNext(){
   const root=body.querySelector(".opts");
   wireOptions(root,oi=>{chosen=oi;$("#chk").disabled=false;});
   $("#chk").onclick=()=>{
-    if(root.dataset.locked){GYM.n++;gymNext();return;}
+    if(root.dataset.locked){GYM.n++;gymNext();toStage($("#gymBody"));return;}
     const ok=chosen===q.a; if(ok)GYM.c++; GYM.times.push(Math.round((Date.now()-GYM.qt)/1000)); reveal(root,q,chosen);
     S.xp+=ok?6:1; save(); renderProgress();
-    $("#fb").innerHTML=feedbackHTML(q,ok,order,chosen).replace(/<button class="toolbtn fbrep"[^>]*>[^<]*<\/button>/,""); $("#chk").textContent=GYM.n<9?"Next question →":"See results →";
+    $("#fb").innerHTML=feedbackHTML(q,ok,order,chosen).replace(/<button class="toolbtn fbrep"[^>]*>[^<]*<\/button>/,""); $("#chk").textContent=GYM.n<9?"Next question →":"See results →"; fbView($("#gymBody"));
   };
 }
 
