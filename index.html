@@ -225,7 +225,10 @@ footer p{margin:4px 0}
 .skip:focus{left:12px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #6b4fc9;outline-offset:2px}
 #app:focus{outline:none}
-nav.links a.sicon{display:none}
+nav.links a.sicon{display:none}nav.links a .ps{display:none}
+/* Small phones: the logo already goes home, so drop the Home link; the smallest drop "Study" too, so the bar fits without sideways scrolling */
+@media(max-width:420px){nav.links a[data-nav="home"]{display:none}}
+@media(max-width:350px){.top .wrap{padding:0 8px}.brand img{width:32px;height:32px}nav.links a{padding:7px 4px;font-size:13px}nav.links a .pl{display:none}nav.links a .ps{display:inline}nav.links a.navcta{padding:6px 9px}}
 @media(max-width:860px){nav.links a.sicon{display:inline-flex;align-items:center}nav.links a.sicon svg{width:18px;height:18px}}
 /* start-here steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:st}
@@ -287,7 +290,7 @@ button{color:inherit}
       <a href="#/" data-nav="home">Home</a>
       <a href="#/daily" data-nav="daily">Daily 5</a>
       <a href="#/learn" data-nav="learn">Lessons</a>
-      <a href="#/plan" data-nav="plan">Study plan</a>
+      <a href="#/plan" data-nav="plan"><span class="pl">Study plan</span><span class="ps">Plan</span></a>
       <a href="#/search" data-nav="search" class="sicon" aria-label="Search topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
       <a href="practice.html" class="navcta" title="Open Pre-Med Pulse, the practice app"><img src="assets/logo_pulse.webp" alt="">Practice</a>
     </nav>
