@@ -874,6 +874,7 @@ function showReview(){
 }
 function finishBlock(){
   if(!T||T.done)return; T.done=true; clearInterval(T.iv);
+  document.querySelectorAll(".modal").forEach(m=>m.remove());   // time ran out with a pop-up open (Navigation, shortcuts, periodic table): close it so the score screen shows
   let score=0; T.items.forEach((it,k)=>{const ok=T.ans[k]===it.q.a; if(ok)score++; if(T.ans[k]!==null)record(it.subj,it.unit,ok,it.q,T.ans[k]);});
   T.score=score; T.used=T.secs-Math.max(T.left,0);
   const xs=xSeen(); T.items.forEach(it=>{xs[it.p?it.p.id:qid(it.q)]=1;}); save();
@@ -1369,7 +1370,7 @@ function kbModal(){ modal(`<h3>Keyboard shortcuts</h3><p class="mini">These matc
 function navModal(){
   if(!T||T.done)return; const old=document.querySelector(".modal"); if(old)old.remove();
   const m=modal(`<h3>Navigation</h3><p class="mini">Click a question to go to it. ${T.ans.filter(a=>a===null).length} incomplete · ${T.flag.filter(Boolean).length} flagged.</p><div style="max-height:60vh;overflow:auto"><table class="data navt"><tr><th>Question</th><th>Status</th><th>Flagged</th></tr>${T.items.map((it,k)=>`<tr data-k="${k}" style="cursor:pointer"><td>${k===T.i?"▶ ":""}Question ${k+1}</td><td>${T.ans[k]!==null?"Complete":T.seen&&T.seen[k]?"Incomplete":"Unseen"}</td><td>${T.flag[k]?"⚑ Flagged":""}</td></tr>`).join("")}</table></div>`);
-  m.querySelectorAll("tr[data-k]").forEach(r=>r.onclick=()=>{m.remove();T.i=+r.dataset.k;showTQ();});
+  m.querySelectorAll("tr[data-k]").forEach(r=>r.onclick=()=>{m.remove();if(!T||T.done)return;T.i=+r.dataset.k;showTQ();});
 }
 document.addEventListener("keydown",e=>{
   if(!T||T.done||!$("#tclock"))return;
