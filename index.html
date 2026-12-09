@@ -47,6 +47,7 @@ nav.links a:hover{background:#f1f0f8}
 nav.links a.navcta{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;box-shadow:0 3px 0 #3f2d8f;border-radius:999px;padding:6px 14px 6px 6px;margin-left:4px}
 nav.links a.navcta:hover{background:var(--accent-d)}
 nav.links a.navcta img{width:26px;height:26px}
+#tourSlot{margin-top:14px}
 .ctarow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}
 .btn.big{font-size:20px;padding:8px 22px 8px 8px;gap:10px}
 .btn.big img{width:44px;height:44px}
@@ -301,6 +302,7 @@ button{color:inherit}
   </div>
 </footer>
 
+<script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script>
 <script>
 "use strict";
 const HUB={"units":{"gc":["Atomic structure","Periodic trends","Bonding & intermolecular forces","Moles & stoichiometry","Kinetics","Equilibrium","Thermochemistry","Gases","Solutions","Acids & bases","Redox","Electrochemistry"],"oc":["Naming","Isomers & stereochemistry","Bonding & hybridization","How organic reactions work","Alcohols","Aldehydes & ketones","Enols & enolates","Carboxylic acids","Acid derivatives","Nitrogen & phosphorus compounds","Spectroscopy","Separations & purification"],"pm":["Motion & forces","Work & energy","Thermodynamics","Fluids","Electrostatics & magnetism","Circuits","Waves & sound","Light & optics","Atomic & nuclear","Math & estimation","Research design","Data & statistics"],"bc":["Amino acids & proteins","Enzymes","Protein function & analysis","Carbohydrates","Lipids","DNA & biotechnology","RNA & the genetic code","Membranes","Glycolysis & gluconeogenesis","Citric acid cycle & ETC","Lipid & amino acid metabolism","Bioenergetics & regulation"],"bio":["Cells & microbes","Cell division & reproduction","Development","Nervous system","Endocrine system","Respiratory system","Cardiovascular system","Immune system","Digestive system","Kidney & homeostasis","Muscles, bones & skin","Genetics & evolution"],"beh":["Biology & behavior","Sensation & perception","Learning & memory","Cognition, consciousness & language","Motivation, emotion & stress","Identity & personality","Psychological disorders","Social processes & attitudes","Social interaction","Social thinking","Social structure & demographics","Stratification & health disparities"],"cars":["Humanities passages","Social science passages","Quick reasoning drills"]},"sn":{"gc":"General Chemistry","oc":"Organic Chemistry","pm":"Physics & Math","bc":"Biochemistry","bio":"Biology","beh":"Behavioral Sciences","cars":"CARS"},"counts":{"gc":[98,97,91,92,132,109,101,112,101,121,93,99],"oc":[98,100,90,101,96,97,103,93,87,91,111,90],"pm":[108,103,93,117,104,117,94,122,104,80,97,112],"bc":[98,152,131,92,87,118,98,98,98,98,112,98],"bio":[133,138,121,163,122,137,141,126,112,134,129,165],"beh":[142,156,167,141,144,138,143,141,124,134,129,149],"cars":[489,463,75]},"pcount":{"gc":[4,3,3,3,7,5,4,5,4,7,3,4],"oc":[3,3,3,4,4,4,5,3,2,3,4,3],"pm":[4,5,3,8,5,6,3,7,3,1,4,4],"bc":[4,9,8,3,2,7,4,4,4,4,6,4],"bio":[7,9,7,10,7,9,9,9,6,9,8,13],"beh":[9,9,13,9,10,9,9,11,9,9,9,11],"cars":[63,59,0]},"subjCount":{"gc":1246,"oc":1157,"pm":1251,"bc":1280,"bio":1621,"beh":1708,"cars":1027},"secCount":{"cp":4934,"cars":1027,"bb":2901,"ps":1708},"total":9290,"passages":547};
@@ -366,12 +368,13 @@ function home(){
       <button class="btn" type="submit">Search</button>
     </form>
     <div class="chips"><span class="mini" style="font-weight:700">Try:</span>${["buffers","Michaelis–Menten","Hardy–Weinberg","operant conditioning","lens"].map(t=>`<a class="chip" href="#/search?q=${encodeURIComponent(t)}">${t}</a>`).join("")}</div>
+    <div id="tourSlot"></div>
   </div></div>
   <div class="wrap">
     <section class="blk" style="padding-top:26px" aria-labelledby="start-h">
       <div class="kicker">${returning?"Your next steps":"Start here"}</div>
       <h2 class="big" id="start-h">${returning?"Pick up where you left off":"Three steps to get going"}</h2>
-      <div class="steps">
+      <div class="steps" id="startSteps">
         <a class="step${dd?" done":""}" href="#/daily">
           <b>Do today's Daily 5${str?`<span class="streak">🔥 ${str}-day streak</span>`:""}</b>
           <span>${dd?`Done today: ${dd.score}/5. Tap to review the explanations. New questions tomorrow.`:"One question from each section plus one from your weakest unit. About 8 minutes, and it shows where you stand."}</span>
@@ -393,7 +396,7 @@ function home(){
     <section class="blk" aria-labelledby="sec-h">
       <div class="kicker">The four sections, in test-day order</div>
       <h2 class="big" id="sec-h">Pick a section</h2>
-      <div class="grid4">${SECS.map(s=>`
+      <div class="grid4" id="secGrid">${SECS.map(s=>`
         <a class="scard s-${s.id}" href="#/sec/${s.id}">
           <div class="srow"><span class="pill">${s.n}</span><img src="assets/sec_${s.id}.webp" alt=""></div>
           <h3>${s.full}</h3>
@@ -405,8 +408,8 @@ function home(){
     </section>
     <section class="blk">
       <div class="two">
-        <div class="card">${progressHTML(st)}</div>
-        <div class="card">
+        <div class="card" id="progCard">${progressHTML(st)}</div>
+        <div class="card" id="waysCard">
           <div class="kicker">Ways to practice</div>
           <h2 style="font-size:24px;margin-bottom:4px">Inside Pre-Med Pulse</h2>
           <p class="mini" style="margin:0 0 6px">Pre-Med Pulse is the practice app. Listed from easiest to most test-like.</p>
@@ -796,7 +799,7 @@ function route(){
   else if(h.startsWith("#/plan")){plan();view="plan";}
   else if(h.startsWith("#/learn")){const [,,sb,u]=h.split("/");learnPage(sb,u);view=sb?null:"learn";}
   else if(h.startsWith("#/search")){const q=new URLSearchParams(h.split("?")[1]||"").get("q")||"";q?search(q):searchPage();view="search";}
-  else home();
+  else{ home(); if(window.ddTour) ddTour.addButton(); }
   if(view) document.title=TITLES[view];
   document.querySelectorAll("nav.links a[data-nav]").forEach(a=>a.classList.contains("on")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   // move keyboard and screen-reader focus to the new view (not on first load)
@@ -806,6 +809,15 @@ function route(){
 }
 window.addEventListener("hashchange",route);
 route();
+/* First-time tour (shared tour.v2.js): once, for a new student landing on the home page. Home re-renders, so route() re-adds the button. */
+if(window.ddTour) ddTour.init({id:"mcathub",button:"#tourSlot",
+  isNew:()=>{const st=stats();return !st.ans&&!LS.get(PKEY,null)&&!dailyState().days[today()];},
+  auto:()=>!location.hash||location.hash==="#/",steps:[
+  [".hero .bigsearch","Search any topic, like “buffers”, to find its unit, its 3-minute lesson and practice questions."],
+  ["#startSteps","Start here: today's <b>Daily 5</b>, then a <b>study plan</b> built around your test date, then practice by section."],
+  ["#secGrid","The four MCAT sections, in test-day order. Open one to see its units, lessons and practice buttons."],
+  ["#progCard","<b>Your progress</b>: your score and weakest units show up here once you answer a few questions. Saved on this device."],
+  ["#waysCard","Practice happens in <b>Pre-Med Pulse</b>, the practice app. Its modes go from Quick Drill to timed, test-day-style sets."]]});
 </script>
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
