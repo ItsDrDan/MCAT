@@ -16,7 +16,7 @@
 <style>
 :root{
   --bg:#fbf7ff; --card:#ffffff; --ink:#2d2a3e; --muted:#6b6785;
-  --pink:#ffd6e4; --pink-d:#e0577f; --blue:#d6ecff; --blue-d:#3a7fc4;
+  --pink:#ffd6e4; --pink-d:#c7385f; --blue:#d6ecff; --blue-d:#3a7fc4;
   --mint:#d4f5e6; --mint-d:#1f9a63; --lav:#e7defc; --lav-d:#6b4fc9;
   --peach:#ffe6cc; --peach-d:#c46a12; --line:#e6e0f2; --red:#ffe0e0; --red-d:#c93a3a;
   --r:18px; --shadow:0 4px 18px rgba(80,60,140,.08);
@@ -35,7 +35,7 @@ header.top svg{flex:0 0 auto}
 header.top h1{font-size:30px;line-height:1.1}
 .labels{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .tag{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--lav);color:var(--lav-d)}
-.hublink{margin-left:auto;align-self:center;font-weight:800;text-decoration:none;color:var(--lav-d);background:var(--lav);border-radius:999px;padding:7px 14px;font-size:14.5px;white-space:nowrap}
+.hublink{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;align-self:center;font-weight:800;text-decoration:none;color:var(--lav-d);background:var(--lav);border-radius:999px;padding:7px 14px;font-size:14.5px;white-space:nowrap}
 .logo{width:76px;height:76px;flex:0 0 auto;filter:drop-shadow(0 3px 6px #6b4fc922)}
 .mode .ic{width:52px;height:52px;border-radius:50%;background:none!important}
 .mode .ic img{width:52px;height:52px;display:block}
@@ -44,10 +44,10 @@ header.top h1{font-size:30px;line-height:1.1}
 .badge .bi{font-size:0}
 .fb .pulse{float:right;width:96px;height:auto;margin:-8px -4px 6px 12px}
 @media(max-width:560px){.fb .pulse{width:70px}.logo{width:60px;height:60px}header.top .labels{display:none}}
-.tag.cp{background:var(--blue);color:var(--blue-d)}
-.tag.bb{background:var(--mint);color:var(--mint-d)}
-.tag.cars{background:var(--peach);color:var(--peach-d)}
-.tag.ps{background:var(--pink);color:var(--pink-d)}
+.tag.cp{background:var(--blue);color:#245d94}
+.tag.bb{background:var(--mint);color:#157a4c}
+.tag.cars{background:var(--peach);color:#9a520b}
+.tag.ps{background:var(--pink);color:#b02e55}
 .chip.on.p{background:var(--pink);border-color:var(--pink-d);color:#8a2a4a}
 .catbar.p .track i{background:var(--pink-d)}
 .catbar.c .track i{background:var(--peach-d)}
@@ -78,7 +78,7 @@ table.data.left td{text-align:left}
 details.topics{margin-top:14px}
 details.topics summary{cursor:pointer;font-weight:800;color:var(--lav-d);padding:6px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;min-height:40px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;min-height:44px}
 .chip.on{background:var(--blue);border-color:var(--blue-d);color:#1c4f80}
 .chip.on.b{background:var(--mint);border-color:var(--mint-d);color:#145c3c}
 .mini{font-size:14px;color:var(--muted)}
@@ -130,7 +130,7 @@ table.data th{background:var(--lav)}
 .timer{font-family:Fredoka,sans-serif;font-size:22px;font-weight:600;padding:4px 14px;border-radius:12px;background:var(--blue);color:var(--blue-d)}
 .timer.low{background:var(--red);color:var(--red-d)}
 .dots{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.dot{width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px}
+.dot{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px}
 .dot.ans{background:var(--lav);border-color:var(--lav-d)}
 .dot.cur{outline:3px solid var(--pink-d)}
 .dot.flag{box-shadow:inset 0 -5px 0 #f0b429}
@@ -153,7 +153,7 @@ table.data th{background:var(--lav)}
 /* v23 test-day tools */
 .qhead.sub{margin:-4px 0 8px;justify-content:flex-end}
 .qtools{display:flex;gap:6px;flex-wrap:wrap}
-.toolbtn{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;color:var(--lav-d);cursor:pointer}
+.toolbtn{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;min-height:44px;font-size:13px;font-weight:800;color:var(--lav-d);cursor:pointer}
 .toolbtn:hover{background:var(--lav)}
 .fb .fbrep{float:right;margin:0 0 6px 8px}
 .tag.sk{background:#e8f6ee;color:#2f7a52}
@@ -179,7 +179,7 @@ button.timer{border:none;cursor:pointer}
 .modal{position:fixed;inset:0;z-index:80;background:rgba(40,35,60,.45);display:flex;align-items:center;justify-content:center;padding:12px}
 .mbox{background:#fff;border-radius:18px;padding:18px 18px 14px;max-width:560px;width:100%;max-height:92vh;overflow:auto;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.25)}
 .ptm .mbox{max-width:1100px}
-.mclose{position:absolute;top:8px;right:10px;border:none;background:none;font-size:20px;cursor:pointer;color:#666}
+.mclose{position:absolute;top:4px;right:4px;min-width:44px;min-height:44px;border:none;background:none;font-size:20px;cursor:pointer;color:#666}
 .mbox h3{margin:0 30px 4px 0;font-size:21px}
 .ptwrap{overflow-x:auto;padding-bottom:6px}
 .ptgrid{display:grid;grid-template-columns:repeat(18,minmax(44px,1fr));grid-template-rows:repeat(7,auto) 10px auto auto;gap:2px;min-width:820px}
@@ -213,6 +213,10 @@ footer{font-size:13px;color:var(--muted);text-align:center;padding:10px 16px 30p
 .passage .qfig{margin:10px 0}
 details.why{margin-top:10px;background:rgba(255,255,255,.65);border-radius:12px;padding:8px 12px}
 details.why summary{cursor:pointer;font-weight:800;color:var(--lav-d)}
+/* 44 px tap targets: summaries, text buttons and the misses-only checkbox */
+#progCard summary,details.why summary{padding:9px 0}
+#resetBtn{min-height:44px}
+.mini:has(> #logMiss){display:flex!important;align-items:center;gap:8px;min-height:44px}#logMiss{width:20px;height:20px;margin:0}
 details.why ul{margin:6px 0 2px;padding-left:18px}
 details.why li{margin:4px 0}
 details.why li.mine{background:#fff3f3;border-radius:8px;padding:2px 6px;margin-left:-6px}
@@ -237,7 +241,7 @@ details.why li.mine{background:#fff3f3;border-radius:8px;padding:2px 6px;margin-
 .nx div{flex:1;min-width:200px}.nx b{display:block}.nx span{font-size:13.5px;color:var(--muted)}
 .nx .btn{min-height:42px;padding:8px 16px}
 .whymiss{margin-top:10px;font-size:14px}
-.whymiss .chip{min-height:36px;padding:4px 10px;font-size:13px;margin:5px 5px 0 0;cursor:pointer}
+.whymiss .chip{min-height:44px;padding:4px 10px;font-size:13px;margin:5px 5px 0 0;cursor:pointer}
 .loglist{list-style:none;padding:0;margin:8px 0}.loglist li{margin:4px 0}
 .loglist button{width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
 .loglist .ok{color:#1f8a5b;font-weight:800}.loglist .no{color:var(--red-d);font-weight:800}
@@ -770,7 +774,12 @@ function startPassage(){
 }
 /* Next / Check keep the question on screen, also inside Canvas, where this page is one tall frame that never scrolls
    (games/brand/embed.js ddView; call it straight from the tap). Without ddView the old code runs. */
-function fbView(box){ box=box||stage; const f=box.querySelector("#fb"); if(window.ddView&&f&&f.textContent.trim()) ddView.reveal(f,{keep:box.querySelector(".stem")||box}); }
+/* A second Next button at the end of the explanation, so students don't scroll back up (same label as the top one). */
+function lowerNext(box,f){ const c=$("#chk"); if(!f||!c||!f.textContent.trim()||f.querySelector(".fbnext")) return;
+  f.insertAdjacentHTML("beforeend",`<div class="actions fbnext"><button class="btn main" type="button">${c.textContent}</button></div>`);
+  f.querySelector(".fbnext button").onclick=()=>{ c.click(); if(window.ddView){ const go=()=>ddView.toQuestion(box,{behavior:"auto"}); go(); if(window.self===window.top) setTimeout(go,250); } };
+}
+function fbView(box){ box=box||stage; const f=box.querySelector("#fb"); lowerNext(box,f); if(window.ddView&&f&&f.textContent.trim()) ddView.reveal(f,{keep:box.querySelector(".stem")||box}); }
 function toStage(el){ if(window.ddView){ ddView.toQuestion(el||stage); return; } const y=stage.getBoundingClientRect().top; if(y<0||y>innerHeight*0.35) scrollTo({top:y+scrollY-8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
 function showPQ(){
   const p=curP;
@@ -875,7 +884,7 @@ function showReview(){
 function finishBlock(){
   if(!T||T.done)return; T.done=true; clearInterval(T.iv);
   document.querySelectorAll(".modal").forEach(m=>m.remove());   // time ran out with a pop-up open (Navigation, shortcuts, periodic table): close it so the score screen shows
-  let score=0; T.items.forEach((it,k)=>{const ok=T.ans[k]===it.q.a; if(ok)score++; if(T.ans[k]!==null)record(it.subj,it.unit,ok,it.q,T.ans[k]);});
+  let score=0; T.items.forEach((it,k)=>{const ok=T.ans[k]===it.q.a; if(ok)score++; if(T.ans[k]!==null)record(it.subj,it.unit,ok,it.q,T.ans[k]); else srsUpdate(it.q,false);});   // a blank goes to Review My Misses too, but isn't counted as answered
   T.score=score; T.used=T.secs-Math.max(T.left,0);
   const xs=xSeen(); T.items.forEach(it=>{xs[it.p?it.p.id:qid(it.q)]=1;}); save();
   T.onDone(T);
@@ -977,7 +986,7 @@ function startTimed(){
   $("#go").onclick=()=>runBlock({items,secs,title:label,onDone:B=>{
     const pct=Math.round(B.score/B.items.length*100); if(pct>=70)award("clock"); save(); renderProgress();
     S.tn=(S.tn||0)+1; save();
-    stage.innerHTML=`<h2 style="font-size:24px">Score: ${B.score} / ${B.items.length} (${pct}%)</h2><p class="mini">A set this short can't support an MCAT score estimate, so you get percent correct and pacing instead.</p><p>Time used: ${fmt(B.used)}. ${pct>=70?"Great pacing and accuracy!":"Tap any question number to see the steps."} Missed questions were added to <b>Review My Misses</b>.</p>${reportHTML(B)}<div id="rvm"></div><div class="actions"><button class="btn main" id="again">New timed set</button></div>`;
+    stage.innerHTML=`<h2 style="font-size:24px">Score: ${B.score} / ${B.items.length} (${pct}%)</h2><p class="mini">A set this short can't support an MCAT score estimate, so you get percent correct and pacing instead.</p><p>Time used: ${fmt(B.used)}. ${pct>=70?"Great pacing and accuracy!":"Tap any question number to see the steps."} Missed and blank questions were added to <b>Review My Misses</b>.</p>${reportHTML(B)}<div id="rvm"></div><div class="actions"><button class="btn main" id="again">New timed set</button></div>`;
     reviewList(B,$("#rvm")); $("#again").onclick=startTimed;}});
 }
 
@@ -1458,6 +1467,9 @@ $("#bkFile").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(!f) 
 /* Tell the student plainly when this browser can't save progress (private mode, blocked storage). */
 (()=>{ let okLS=true; try{ localStorage.setItem("pmp_t","1"); localStorage.removeItem("pmp_t"); }catch(e){ okLS=false; }
   if(!okLS) $("#bkNote").innerHTML="<b>This browser isn't saving progress</b> (private mode, or storage is blocked). You can still practice, but your progress will be gone when you close the tab."; })();
+/* The Tour button opens the collapsed "Change mode or topic" panel first, so the section and mode steps aren't skipped
+   for students who came in from a hub link. Capture phase: runs before the tour counts its steps. */
+(()=>{ const slot=$("#tourSlot"); if(slot) slot.addEventListener("click",()=>{ if($("#pickCard").classList.contains("picked")) setPicked(false,false); },true); })();
 /* First-time tour (shared tour.v2.js). Runs on its own once, for a new student who opened the app without a deep link. */
 if(window.ddTour) ddTour.init({id:"premedpulse",button:"#tourSlot",isNew:()=>!S.ans,
   auto:()=>!params.get("mode")&&!params.get("section")&&!params.get("subj"),steps:[
@@ -1465,7 +1477,7 @@ if(window.ddTour) ddTour.init({id:"premedpulse",button:"#tourSlot",isNew:()=>!S.
   ["#nowBar","This is what you're practicing now. Tap <b>Change mode or topic</b> to switch."],
   ["#modes","The modes. <b>Learn and review</b> is untimed, with an explanation after every question; <b>Review My Misses</b> brings misses back after 1, 3 and 7 days. <b>Test yourself</b> is passages and timed sets, up to a full-length exam."],
   ["#topicBox","Want one topic? Open this to pick a subject, unit and level."],
-  ["#stage","Your question. Tap ✕ to cross out a choice you ruled out, then <b>Check answer</b> and read the steps. 🧪 <b>Periodic table</b> and ⚑ <b>Report</b> are at the top."],
+  ["#stage","Your practice shows here. On a question, tap ✕ to cross out a choice you ruled out, then <b>Check answer</b> and read the steps. 🧪 <b>Periodic table</b> and ⚑ <b>Report</b> are at the top."],
   ["#progCard","<b>Your progress</b>: XP, streaks, accuracy by AAMC skill and topic, and achievements. <b>Back up or move my progress</b> takes it to another device. Saved on this device."]]});
 
 </script>

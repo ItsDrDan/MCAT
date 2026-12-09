@@ -41,7 +41,7 @@ button{font:inherit}
 .tsearch input{width:100%;border:1px solid var(--line2);border-radius:999px;padding:10px 14px 10px 38px;font:inherit;font-size:15px;background:#fff}
 .tsearch svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--faint)}
 nav.links{margin-left:auto;display:flex;gap:4px}
-nav.links a{text-decoration:none;font-weight:700;padding:8px 12px;border-radius:10px;font-size:15px;white-space:nowrap}
+nav.links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:10px;font-size:15px;white-space:nowrap}
 nav.links a.on{background:var(--accent-soft);color:var(--accent-d)}
 nav.links a:hover{background:#f1f0f8}
 nav.links a.navcta{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;box-shadow:0 3px 0 #3f2d8f;border-radius:999px;padding:6px 14px 6px 6px;margin-left:4px}
@@ -70,7 +70,7 @@ nav.links a.navcta img{width:26px;height:26px}
 .btn.ghost{background:#fff;color:var(--accent-d);border:2px solid var(--accent);box-shadow:0 3px 0 var(--accent)}
 .btn.sm{padding:7px 13px;font-size:14.5px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
-.chip{background:#fff;border:1px solid var(--line2);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:15px;color:var(--ink);text-decoration:none}
+.chip{display:inline-flex;align-items:center;min-height:44px;background:#fff;border:1px solid var(--line2);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:15px;color:var(--ink);text-decoration:none}
 .chip:hover{border-color:#a99be0}
 .heroart{position:absolute;right:30px;bottom:-6px;width:300px;pointer-events:none;filter:drop-shadow(0 10px 18px #6b4fc922)}
 @media(max-width:900px){.heroart{display:none}}
@@ -142,7 +142,7 @@ details.rev>summary{list-style:none;cursor:pointer}details.rev>summary::-webkit-
 .ucard .q{font-size:14px;color:var(--muted);font-weight:700}
 .ucard .row{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
 .ucard .row .bar{width:70px}
-.ucard a.p{margin-left:auto;font-weight:800;color:var(--sc);text-decoration:none;font-family:var(--font-display);font-size:16px}
+.ucard a.p{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;font-weight:800;color:var(--sc);text-decoration:none;font-family:var(--font-display);font-size:16px}
 .ucard a.x{font-size:13.5px;font-weight:700;color:var(--muted)}
 .note{background:#fff8e6;border:1px solid #f0dca6;border-radius:14px;padding:12px 16px;color:#6b5210;font-size:15px;margin-top:16px}
 .tip{background:#f3effd;border-left:4px solid #8b6be0;border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15.5px}
@@ -186,10 +186,11 @@ details.why li.mine{background:#fff3f3;border-radius:8px;padding:2px 6px;margin-
 .week summary .cnt{margin-left:auto;font-family:var(--font);font-size:14px;font-weight:800;color:var(--muted)}
 .week ul{list-style:none;margin:0;padding:0 16px 12px}
 .week li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
-.week li input{width:20px;height:20px;accent-color:#1f9a63;flex:none}
+.week li .ck{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-6px -8px -6px -12px;cursor:pointer;flex:none}
+.week li input{width:22px;height:22px;accent-color:#1f9a63;flex:none;margin:0}
 .week li .t{flex:1}
 .week li .t b{font-weight:800}
-.week li a{font-weight:800;text-decoration:none;color:var(--accent-d);white-space:nowrap}
+.week li a{font-weight:800;text-decoration:none;color:var(--accent-d);white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 .week li.dn .t{text-decoration:line-through;color:var(--faint)}
 /* search */
 .sres{display:grid;gap:12px;margin-top:16px}
@@ -210,6 +211,9 @@ footer p{margin:4px 0}
 .cardart{float:right;width:84px;height:84px;margin:-6px -6px 6px 10px}
 .reslist li.mi{display:flex;gap:12px;align-items:flex-start}
 .reslist li.mi img{width:46px;height:46px;flex:none}
+.reslist li a{display:inline-flex;align-items:center;min-height:44px}
+.crumb a{padding:12px 0}
+#app details:not(.week)>summary{padding:10px 0}
 .reslist li.mi div{flex:1}
 .planart{width:100%;max-width:913px;display:block;margin:6px auto 0;border-radius:18px}
 .mascot{float:right;width:110px;height:auto;margin:-10px -6px 4px 12px;transition:transform .2s}
@@ -228,8 +232,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 nav.links a.sicon{display:none}nav.links a .ps{display:none}
 /* Small phones: the logo already goes home, so drop the Home link; the smallest drop "Study" too, so the bar fits without sideways scrolling */
 @media(max-width:420px){nav.links a[data-nav="home"]{display:none}}
-@media(max-width:350px){.top .wrap{padding:0 8px}.brand img{width:32px;height:32px}nav.links a{padding:7px 4px;font-size:13px}nav.links a .pl{display:none}nav.links a .ps{display:inline}nav.links a.navcta{padding:6px 9px}}
-@media(max-width:860px){nav.links a.sicon{display:inline-flex;align-items:center}nav.links a.sicon svg{width:18px;height:18px}}
+@media(max-width:370px){.top .wrap{padding:0 8px}.brand img{width:32px;height:32px}nav.links a{padding:7px 4px;font-size:13px}nav.links a .pl{display:none}nav.links a .ps{display:inline}nav.links a.navcta{padding:6px 9px}}
+@media(max-width:860px){nav.links a.sicon{display:inline-flex;align-items:center;justify-content:center;min-width:44px}nav.links a.sicon svg{width:18px;height:18px}}
 /* start-here steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:st}
 @media(max-width:800px){.steps{grid-template-columns:1fr}}
@@ -254,7 +258,7 @@ nav.links a.sicon{display:none}nav.links a .ps{display:none}
 details.faq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:8px 0}
 details.faq summary{cursor:pointer;font-weight:800}
 details.faq p{margin:8px 0 2px;color:var(--muted)}
-.ucard a.lrn{font-size:14px;font-weight:800;color:var(--sc);text-decoration:none}
+.ucard a.lrn{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:800;color:var(--sc);text-decoration:none}
 .lesson{max-width:760px}.lesson .why{font-size:18px;color:var(--ink);margin:6px 0 14px}
 .lesson ul.big{padding-left:20px;margin:0}.lesson ul.big li{margin:8px 0;font-size:16.5px;line-height:1.5}
 .lesson .ex{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:16px 0}
@@ -263,7 +267,8 @@ details.faq p{margin:8px 0 2px;color:var(--muted)}
 .lesson .trap{background:#fff1f1;border-left:5px solid #e0626a;border-radius:10px;padding:10px 14px;margin:12px 0}
 .lidx{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}.lidx a{background:#fff;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
 .ucard .rel{font-size:13px;color:var(--muted);font-weight:700}
-.ucard .rel a{color:var(--sc)}
+.ucard .rel a{color:var(--sc);padding:12px 0}  /* inline padding: a taller tap area without changing the line height */
+#prt,#clr{padding:12px 0}
 .weak .ev{flex-basis:100%;font-size:12.5px;color:var(--muted);font-weight:700;margin:-2px 0 2px}
 .weak{flex-wrap:wrap}
 .catch{background:#eef8f2;border:1px solid #cfe9da;border-radius:14px;padding:12px 16px;margin-top:16px}
@@ -728,7 +733,7 @@ function itemHTML(it,P){
   else if(it.k==="light"){t=`<b>Light review only</b> <span class="mini">· Must-Know Sheet and a few Daily 5s. Sleep, eat well, and trust your prep.</span>`;link=practice({mode:"eqs"});}
   else if(it.k==="weak"){t=`<b>Drill your 3 weakest units</b> <span class="mini">· listed under Your progress on the hub</span>`;link="#/";}
   else if(it.k==="aamc"){t=`<b>${it.first?"Take an official AAMC practice exam":"Another official AAMC practice exam, if you have one"}</b> <span class="mini">· full-length and timed, then review every miss</span>`;link="https://students-residents.aamc.org/prepare-mcat-exam/free-planning-and-study-resources";}
-  return `<li class="${dn?"dn":""}"><input type="checkbox" data-id="${it.id}" ${dn?"checked":""} aria-label="Mark done"><span class="t">${t}</span><a href="${link}" ${link.startsWith("http")?'target="_blank" rel="noopener"':""}>${it.k==="aamc"?"AAMC ↗":"Go →"}</a></li>`;
+  return `<li class="${dn?"dn":""}"><label class="ck"><input type="checkbox" data-id="${it.id}" ${dn?"checked":""} aria-label="Mark done"></label><span class="t">${t}</span><a href="${link}" ${link.startsWith("http")?'target="_blank" rel="noopener"':""}>${it.k==="aamc"?"AAMC ↗":"Go →"}</a></li>`;
 }
 function renderPlan(P){
   const start=pd(P.start||P.made); const tot=P.weeks.reduce((n,w)=>n+w.items.length,0); const dn=Object.values(P.done).filter(Boolean).length;
@@ -817,6 +822,7 @@ function route(){
   firstRoute=false;
   if(h.startsWith("#/search")&&!h.includes("q=")){const i=app.querySelector("input[name=q]");if(i)i.focus();}
 }
+window.addEventListener("hashchange",()=>{ if(window.ddTour&&ddTour.active()) ddTour.end(); });   // a link tapped mid-tour opens a new page: end the tour so its card isn't left pointing at nothing
 window.addEventListener("hashchange",route);
 route();
 /* First-time tour (shared tour.v2.js): once, for a new student landing on the home page. Home re-renders, so route() re-adds the button. */
