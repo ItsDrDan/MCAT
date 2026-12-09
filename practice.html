@@ -35,6 +35,7 @@ header.top svg{flex:0 0 auto}
 header.top h1{font-size:30px;line-height:1.1}
 .labels{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .tag{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--lav);color:var(--lav-d)}
+.stem:focus{outline:none}.stem:focus-visible{outline:3px solid var(--lav-d);outline-offset:4px;border-radius:6px}
 .hublink{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;align-self:center;font-weight:800;text-decoration:none;color:var(--lav-d);background:var(--lav);border-radius:999px;padding:7px 14px;font-size:14.5px;white-space:nowrap}
 .logo{width:76px;height:76px;flex:0 0 auto;filter:drop-shadow(0 3px 6px #6b4fc922)}
 .mode .ic{width:52px;height:52px;border-radius:50%;background:none!important}
@@ -539,14 +540,15 @@ let curQ=null;
 /* Short fingerprint of a question's wording, so stats from before an edit aren't mixed with the new version. */
 function qver(q){ let h=2166136261>>>0; const s=String(q.q)+"|"+q.o.join("|"); for(const ch of s){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619)>>>0; } return h.toString(36); }
 /* Recent-answer log (last 300) for "My recent answers". Saved only in this browser. */
-function logAns(q,ok,pick){ const id=qid(q); if(!id) return; const L=S.log||(S.log=[]); L.push([id,ok?1:0,pick==null?-1:pick]); if(L.length>300) L.splice(0,L.length-300); }
+/* order: how the choices were shown, so My recent answers matches what the student saw */
+function logAns(q,ok,pick,order){ const id=qid(q); if(!id) return; const L=S.log||(S.log=[]); L.push([id,ok?1:0,pick==null?-1:pick,order?order.join(""):""]); if(L.length>300) L.splice(0,L.length-300); }
 /* What the evidence for one unit supports. c = {a answered, c correct, r recent results as "1011…"} */
 function evid(c){ const r=c.r||"", n=r.length, rc=n?r.split("1").length-1:0;
   if(c.a<5) return {t:"limited evidence so far",lvl:0,n,rc};
   if(n>=5){ const p=rc/n; return p>=.8?{t:`strong recent performance (${rc} of last ${n})`,lvl:3,n,rc}:p<.6?{t:`more practice recommended (${rc} of last ${n})`,lvl:1,n,rc}:{t:`getting there (${rc} of last ${n})`,lvl:2,n,rc}; }
   const p=c.c/c.a; return p>=.8?{t:"strong so far",lvl:3,n:c.a,rc:c.c}:p<.6?{t:"more practice recommended",lvl:1,n:c.a,rc:c.c}:{t:"getting there",lvl:2,n:c.a,rc:c.c}; }
-function record(subj,unit,ok,q,pick){
-  if(q){ logAns(q,ok,pick); const skk=q.c&&CATS[q.c]&&CATS[q.c].s==="cars"?q.c:q.k; if(skk){const sk=S.skills[skk]||(S.skills[skk]={a:0,c:0}); sk.a++; if(ok)sk.c++;} srsUpdate(q,ok);
+function record(subj,unit,ok,q,pick,order){
+  if(q){ logAns(q,ok,pick,order); const skk=q.c&&CATS[q.c]&&CATS[q.c].s==="cars"?q.c:q.k; if(skk){const sk=S.skills[skk]||(S.skills[skk]={a:0,c:0}); sk.a++; if(ok)sk.c++;} srsUpdate(q,ok);
     try{ if(window.ddTrack) window.ddTrack({game:"mcat",course:"MCAT",mode:mode+" · "+SECN[SEC_OF[subj]],topic:SUBJ[subj].n+": "+SUBJ[subj].u[unit-1],correct:!!ok,item:qid(q),pick:(pick==null?"":pick),key:q.a,ver:qver(q)}); }catch(e){} }
   S.ans++; if(ok){S.cor++;S.streak++;S.xp+=10+Math.min(S.streak,10);S.best=Math.max(S.best,S.streak);}else{S.streak=0;S.xp+=2;}
   const c=S.subj[subj]||(S.subj[subj]={a:0,c:0}); c.a++; if(ok)c.c++;
@@ -620,7 +622,7 @@ function renderWhy(){ const el=$("#whybars"); if(!el) return; const n={}; let to
 function renderLog(){ const el=$("#loglist"); if(!el) return; const only=$("#logMiss").checked;
   const L=(S.log||[]).map((r,i)=>({r,i})).reverse().filter(x=>!only||!x.r[1]).slice(0,60);
   el.innerHTML=L.map(({r,i})=>{ const it=itemFromId(r[0]); if(!it) return ""; return `<li><button data-log="${i}"><span class="${r[1]?"ok":"no"}">${r[1]?"✓":"✗"}<span class="sr-only">${r[1]?" Right":" Missed"}</span></span> <b>${SUBJ[it.subj].u[it.unit-1]}</b> · ${String(it.q.q).replace(/<[^>]+>/g," ").slice(0,90)}…</button></li>`; }).join("")||`<li class="mini">${only?"No misses in your recent answers.":"Your last 300 answers will be listed here. Tap one to see the question and its explanation again."}</li>`; }
-function logModal(i){ const r=(S.log||[])[i], it=r&&itemFromId(r[0]); if(!it) return; const q=it.q, order=[0,1,2,3], ch=r[2]>=0?r[2]:null;
+function logModal(i){ const r=(S.log||[])[i], it=r&&itemFromId(r[0]); if(!it) return; const q=it.q, n=(q.o||[]).length, so=String(r[3]||"").split("").map(Number), order=so.length===n&&so.every(x=>x<n)?so:shuffle([...Array(n).keys()]), ch=r[2]>=0?r[2]:null;   // older entries have no saved order: shuffle, so the right answer isn't always A
   const m=modal(`<h3>${SUBJ[it.subj].n} · ${SUBJ[it.subj].u[it.unit-1]}</h3>${it.p?`<details style="margin:8px 0"><summary class="psum">Show passage: ${it.p.title}</summary><div class="passage full">${it.p.text}</div></details>`:""}${figHTML(q)}<div class="stem">${fmtStem(q.q)}</div>${optionsHTML(q,order)}${feedbackHTML(q,!!r[1],order,ch)}`,"logm");
   const root=m.querySelector(".opts"); reveal(root,q,ch); root.querySelectorAll(".strike").forEach(b=>b.remove()); }
 
@@ -641,8 +643,12 @@ $("#fUnit").onchange=e=>{fUnit=e.target.value;start();setPicked($("#pickCard").c
 $("#lvChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.lv;levelsOn.has(k)?levelsOn.delete(k):levelsOn.add(k);renderFilters();start();});
 document.querySelectorAll("#secSeg button").forEach(b=>{
   b.classList.toggle("on",b.dataset.sec===sec);
-  b.onclick=()=>{sec=b.dataset.sec;document.querySelectorAll("#secSeg button").forEach(x=>x.classList.toggle("on",x===b));renderFilters();start();syncPressed();};});
-document.querySelectorAll("#modes .mode").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll("#modes .mode").forEach(x=>x.classList.toggle("on",x===b));$("#topicBox").classList.toggle("hidden",["eqs","full","review","gym","real"].includes(mode));start();setPicked(true,true);});
+  b.onclick=()=>{if(!leaveOK())return;sec=b.dataset.sec;document.querySelectorAll("#secSeg button").forEach(x=>x.classList.toggle("on",x===b));renderFilters();start();syncPressed();};});
+/* Switching away from a timed set (Timed Mini-Section or Mini Full-Length) drops it, so ask first.
+   The Full-Length Exam is saved on this device, so it needs no question. */
+function leaveOK(){ const live=(T&&!T.done)||(FL&&!FL.real&&BR); if(!live||(FL&&FL.real)) return true;
+  return confirm("Leave this timed set? It won't be scored, and the answers you picked won't be saved."); }
+document.querySelectorAll("#modes .mode").forEach(b=>b.onclick=()=>{if(b.dataset.mode!==mode&&!leaveOK())return;mode=b.dataset.mode;document.querySelectorAll("#modes .mode").forEach(x=>x.classList.toggle("on",x===b));$("#topicBox").classList.toggle("hidden",["eqs","full","review","gym","real"].includes(mode));start();setPicked(true,true);});
 const MODEN={drill:"Quick Drill",review:"Review My Misses",passage:"Passage Sets",timed:"Timed Mini-Section",eqs:"Must-Know Sheet",full:"Mini Full-Length",real:"Full-Length Exam",gym:"Skill Gym"};
 function nowLabel(){ const noTopic=["eqs","full","real","gym","review"].includes(mode); let t=MODEN[mode]; if(!noTopic){ t+=" · "+(sec==="all"?"All 4 sections":SECN[sec]); if(fSubj!=="any") t+=" › "+SUBJ[fSubj].n; if(fSubj!=="any"&&fUnit!=="any") t+=" › "+SUBJ[fSubj].u[+fUnit-1]; } return t; }
 function syncPressed(){ document.querySelectorAll("#secSeg button").forEach(x=>x.setAttribute("aria-pressed",x.classList.contains("on"))); document.querySelectorAll("#modes .mode").forEach(x=>x.setAttribute("aria-pressed",x.classList.contains("on"))); }
@@ -718,7 +724,7 @@ function showDrill(){
   $("#skip").onclick=()=>{drillI++;showDrill();toStage();};
   $("#chk").onclick=()=>{
     if(root.dataset.locked){drillI++;showDrill();toStage();return;}
-    if(chosen===null)return; const ok=chosen===q.a; reveal(root,q,chosen); record(subj,unit,ok,q,chosen);
+    if(chosen===null)return; const ok=chosen===q.a; reveal(root,q,chosen); record(subj,unit,ok,q,chosen,order);
     $("#fb").innerHTML=feedbackHTML(q,ok,order,chosen); $("#chk").textContent="Next question →"; $("#skip").classList.add("hidden");
     if(!ok&&!reviewing){   // a miss: offer one more question on the same unit right away
       $("#fb").insertAdjacentHTML("beforeend",`<div class="actions"><button class="btn ghost" id="sim">Try another on ${SUBJ[subj].u[unit-1]} →</button><a class="btn ghost" href="./#/learn/${subj}/${unit}" style="text-decoration:none;display:inline-flex;align-items:center">Read the 3-minute lesson</a></div>`);
@@ -780,7 +786,12 @@ function lowerNext(box,f){ const c=$("#chk"); if(!f||!c||!f.textContent.trim()||
   f.querySelector(".fbnext button").onclick=()=>{ c.click(); if(window.ddView){ const go=()=>ddView.toQuestion(box,{behavior:"auto"}); go(); if(window.self===window.top) setTimeout(go,250); } };
 }
 function fbView(box){ box=box||stage; const f=box.querySelector("#fb"); lowerNext(box,f); if(window.ddView&&f&&f.textContent.trim()) ddView.reveal(f,{keep:box.querySelector(".stem")||box}); }
-function toStage(el){ if(window.ddView){ ddView.toQuestion(el||stage); return; } const y=stage.getBoundingClientRect().top; if(y<0||y>innerHeight*0.35) scrollTo({top:y+scrollY-8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
+/* After Next, keyboard and screen-reader focus moves to the new question text instead of the top of the page.
+   Only when focus was already on the page (not on first load), and without scrolling (ddView does that). */
+function focusQ(box){ const st=(box||stage).querySelector(".stem"); if(!st||document.activeElement===document.body&&!focusQ.on) return;
+  st.setAttribute("tabindex","-1"); try{ st.focus({preventScroll:true}); }catch(e){} }
+document.addEventListener("keydown",()=>{focusQ.on=true;},{once:true,capture:true});
+function toStage(el){ focusQ(el||stage); if(window.ddView){ ddView.toQuestion(el||stage); return; } const y=stage.getBoundingClientRect().top; if(y<0||y>innerHeight*0.35) scrollTo({top:y+scrollY-8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
 function showPQ(){
   const p=curP;
   if(pI>=p.qs.length){
@@ -804,7 +815,7 @@ function showPQ(){
   wireOptions(root,oi=>{chosen=oi;$("#chk").disabled=false;});
   $("#chk").onclick=()=>{
     if(root.dataset.locked){pI++;showPQ();toStage();return;}
-    const ok=chosen===q.a; if(ok)pScore++; reveal(root,q,chosen); record(p.subj,p.unit,ok,q,chosen);
+    const ok=chosen===q.a; if(ok)pScore++; reveal(root,q,chosen); record(p.subj,p.unit,ok,q,chosen,order);
     $("#fb").innerHTML=feedbackHTML(q,ok,order,chosen); $("#chk").textContent=pI+1<p.qs.length?"Next question →":"See results →"; fbView();
   };
 }
@@ -840,7 +851,12 @@ function runBlock(cfg,restore){
   if(restore){ ["orders","ans","flag","struck","tq","first","seen","i","left"].forEach(k=>{ if(restore[k]!=null) T[k]=restore[k]; }); }
   T.hdr=blockHeaders(T.items);
   saveExam();
-  T.iv=setInterval(()=>{T.left--; if(!T.onRev&&T.tq)T.tq[T.i]=(T.tq[T.i]||0)+1; if(T.left%10===0)saveExam(); if(T.left===300)srSay("5 minutes remaining."); else if(T.left===60)srSay("1 minute remaining."); const el=$("#tclock");if(el){el.textContent=T.hide&&T.left>60?"Show time":fmt(T.left);el.classList.toggle("low",T.left<=60);} if(T.left<=0)finishBlock();},1000);
+  /* The clock runs on the device's real time (an end time), so it keeps counting while the phone is locked or the student is
+     in another app, the way the real exam does. Each tick takes off however many seconds have really passed. */
+  T.end=Date.now()+T.left*1000;
+  T.iv=setInterval(()=>{ const was=T.left, now=Math.ceil((T.end-Date.now())/1000), dt=Math.max(0,was-now); if(!dt)return; T.left=now;
+    if(!T.onRev&&T.tq)T.tq[T.i]=(T.tq[T.i]||0)+dt; if(Math.floor(was/10)!==Math.floor(T.left/10))saveExam();
+    if(was>300&&T.left<=300)srSay("5 minutes remaining."); else if(was>60&&T.left<=60)srSay("1 minute remaining."); const el=$("#tclock");if(el){el.textContent=T.hide&&T.left>60?"Show time":fmt(T.left);el.classList.toggle("low",T.left<=60);} if(T.left<=0)finishBlock();},1000);
   showTQ();
 }
 function showTQ(){
@@ -864,6 +880,7 @@ function showTQ(){
   $("#next").onclick=()=>{ if(T.rv){const n=T.rv.find(k=>k>T.i); if(n==null)showReview(); else {T.i=n;showTQ();} toStage(); return;} if(T.i<T.items.length-1){T.i++;showTQ();}else showReview();toStage();};
   $("#flag").onclick=()=>{T.flag[i]=!T.flag[i];showTQ();};
   $("#end").onclick=showReview;
+  focusQ(stage);
 }
 function showReview(){
   T.rv=null; curQ=null; T.onRev=true;
@@ -884,7 +901,7 @@ function showReview(){
 function finishBlock(){
   if(!T||T.done)return; T.done=true; clearInterval(T.iv);
   document.querySelectorAll(".modal").forEach(m=>m.remove());   // time ran out with a pop-up open (Navigation, shortcuts, periodic table): close it so the score screen shows
-  let score=0; T.items.forEach((it,k)=>{const ok=T.ans[k]===it.q.a; if(ok)score++; if(T.ans[k]!==null)record(it.subj,it.unit,ok,it.q,T.ans[k]); else srsUpdate(it.q,false);});   // a blank goes to Review My Misses too, but isn't counted as answered
+  let score=0; T.items.forEach((it,k)=>{const ok=T.ans[k]===it.q.a; if(ok)score++; if(T.ans[k]!==null)record(it.subj,it.unit,ok,it.q,T.ans[k],T.orders[k]); else srsUpdate(it.q,false);});   // a blank goes to Review My Misses too, but isn't counted as answered
   T.score=score; T.used=T.secs-Math.max(T.left,0);
   const xs=xSeen(); T.items.forEach(it=>{xs[it.p?it.p.id:qid(it.q)]=1;}); save();
   T.onDone(T);
@@ -1153,7 +1170,8 @@ function breakScreen(nx,left){
   <p>Stand up, stretch, eat something and drink water. On test day, if your break runs long, the extra time can be taken out of your next section, so practice getting back on time. Here it is: any overage comes off the next section's clock. Scores appear at the end.</p>
   <div class="actions"><button class="btn main" id="go">Start Section ${FL.k+1}: ${nx}</button></div>`;
   $("#go").onclick=nextFull;
-  BR.iv=setInterval(()=>{ BR.left--; if(BR.left%10===0)saveExam(); const el=$("#brclock"); if(el){ el.textContent=BR.left>0?fmt(BR.left):"Over by "+fmt(-BR.left)+": coming off your next section"; el.style.color=BR.left>0?"":"#c0392b"; el.style.fontSize=BR.left>0?"":"22px"; } },1000);
+  BR.end=Date.now()+BR.left*1000;   // real time, like the section clock
+  BR.iv=setInterval(()=>{ const was=BR.left; BR.left=Math.ceil((BR.end-Date.now())/1000); if(BR.left===was)return; if(Math.floor(was/10)!==Math.floor(BR.left/10))saveExam(); const el=$("#brclock"); if(el){ el.textContent=BR.left>0?fmt(BR.left):"Over by "+fmt(-BR.left)+": coming off your next section"; el.style.color=BR.left>0?"":"#c0392b"; el.style.fontSize=BR.left>0?"":"22px"; } },1000);
 }
 
 /* ---------- Skill Gym: No-Calculator Math + Psych/Soc Look-Alikes ---------- */
@@ -1313,7 +1331,14 @@ function start(){
   }
   startNow();
 }
-function startNow(){ carsDrill=false; if(T&&!T.done){clearInterval(T.iv);T=null;} curQ=null; if(BR&&BR.iv){clearInterval(BR.iv);BR=null;} FL=FL&&(mode==="full"||mode==="real")?FL:null; ({drill:startDrill,review:startReview,passage:startPassage,timed:startTimed,eqs:startEqs,full:startFull,gym:startGym,real:startReal})[mode](); }
+/* A saved Full-Length Exam: a reminder above the practice area in every other mode, with a button back to it. */
+function examNote(){ let n=$("#examNote"); const sv=mode!=="real"&&savedExam();
+  if(!sv){ if(n) n.remove(); return; }
+  if(!n){ n=document.createElement("div"); n.id="examNote"; n.className="tip"; n.style.margin="0 0 12px"; $("#stage").before(n); }
+  n.innerHTML=`<b>You have a Full-Length Exam in progress</b> (Section ${Math.min(sv.k+1,4)}: ${SECN[sv.order[Math.min(sv.k,3)]]}). It's saved on this device. <button class="linkbtn" type="button" id="examGo">Go to my exam →</button>`;
+  $("#examGo").onclick=()=>{ if(!leaveOK())return; const b=document.querySelector('#modes .mode[data-mode="real"]'); if(b) b.click(); toStage(); };
+}
+function startNow(){ examNote(); carsDrill=false; if(T&&!T.done){clearInterval(T.iv);T=null;} curQ=null; if(BR&&BR.iv){clearInterval(BR.iv);BR=null;} FL=FL&&(mode==="full"||mode==="real")?FL:null; ({drill:startDrill,review:startReview,passage:startPassage,timed:startTimed,eqs:startEqs,full:startFull,gym:startGym,real:startReal})[mode](); }
 
 document.querySelectorAll("#modes .mode").forEach(x=>x.classList.toggle("on",x.dataset.mode===mode));
 if(["eqs","full","review","gym","real"].includes(mode)) $("#topicBox").classList.add("hidden");

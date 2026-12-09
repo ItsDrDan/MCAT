@@ -676,7 +676,7 @@ function plan(){
     <div class="card noprint">
       <form class="form" id="pf">
         <div><label for="td">Test date</label><input id="td" type="date" required value="${P?P.date:def}" min="${today()}"></div>
-        <div><label for="hr">Hours per week</label><select id="hr">${[["8","About 8 (part-time)"],["15","About 15"],["25","About 25"],["35","35+ (full-time)"]].map(([v,t])=>`<option value="${v}" ${P&&P.hrs===v?"selected":(!P&&v==="15"?"selected":"")}>${t}</option>`).join("")}</select></div>
+        <div><label for="hr">Hours per week</label><select id="hr">${[["8","About 8 (part-time)"],["15","About 15"],["25","About 25"],["35","35+ (full-time)"]].map(([v,t])=>`<option value="${v}" ${P&&P.hrs===v?"selected":(!P&&v==="25"?"selected":"")}>${t}</option>`).join("")}</select></div>
         <div><button class="btn" type="submit">${P?"Rebuild plan":"Build my plan"} →</button></div>
       </form>
       ${P?`<p class="mini" style="margin:10px 0 0">Rebuilding keeps checkmarks for tasks that are still in the new plan. <a href="#" id="prt">Print or save as PDF</a> · <a href="#" id="clr">Clear plan</a></p>`:""}
@@ -691,7 +691,13 @@ function buildPlan(date,hrs){
   const days=Math.max(1,Math.round((pd(date)-pd(today()))/864e5));
   const weeks=Math.min(52,Math.ceil(days/7));
   const st=new Date(pd(date).getTime()-weeks*7*864e5), start=days>weeks*7?st.getFullYear()+"-"+String(st.getMonth()+1).padStart(2,"0")+"-"+String(st.getDate()).padStart(2,"0"):today();
-  const finalW=weeks>=4?Math.round(weeks*0.25):weeks>=2?1:0, contentW=weeks-finalW;
+  // Hours set the pace: about 2.5 h per unit plus 3 h of CARS a week (the same guide as the note under the plan).
+  // If the units fit in fewer weeks at that pace, they come first and up to 8 of the spare weeks become practice
+  // (more full-lengths); past that, the units are spread out more lightly.
+  const cap=Math.max(2,Math.floor((+hrs-3)/2.5));
+  let finalW=weeks>=4?Math.round(weeks*0.25):weeks>=2?1:0;
+  finalW=Math.max(finalW,Math.min(8,weeks-1,weeks-Math.ceil(72/cap)));
+  const contentW=Math.max(1,weeks-finalW);
   const order=["bc","gc","bio","beh","pm","oc"];
   const all=[]; for(let u=1;u<=12;u++) for(const s of order) all.push({s,u});
   // interleave by subject so each week mixes subjects
@@ -720,6 +726,7 @@ function catchUp(P,curW){
   const late=[]; P.weeks.forEach(w=>{ if(w.n<curW){ const keep=[]; w.items.forEach(it=>{ (it.k==="unit"&&!P.done[it.id]?late:keep).push(it); }); w.items=keep; } });
   let dest=P.weeks.filter(w=>w.n>=curW&&w.ph==="Content"); if(!dest.length) dest=P.weeks.filter(w=>w.n>=curW&&w.ph!=="Final week"); if(!dest.length) dest=[P.weeks[P.weeks.length-1]];
   late.forEach((it,k)=>{ const w=dest[k%dest.length]; const at=w.items.findIndex(x=>x.k!=="unit"); w.items.splice(at<0?w.items.length:at,0,it); });
+  P.per=Math.max(...dest.map(w=>w.items.filter(it=>it.k==="unit"&&!P.done[it.id]).length));   // the note under the plan shows the new weekly load
   return late.length;
 }
 function itemHTML(it,P){
