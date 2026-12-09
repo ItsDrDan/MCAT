@@ -54,8 +54,7 @@ header.top h1{font-size:30px;line-height:1.1}
 .catbar.c .track i{background:var(--peach-d)}
 .sechead{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;margin:14px 0 6px}
 table.data.left td{text-align:left}
-.howto{margin:12px 0 0;color:var(--muted);font-weight:600}
-.howrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.howrow .howto{margin:0;flex:1;min-width:220px}
+.dd-steps{margin-top:12px}
 
 /* pickers */
 .row{display:flex;gap:10px;flex-wrap:wrap}
@@ -68,8 +67,12 @@ table.data.left td{text-align:left}
 .mode .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:8px}
 .mode b{display:block;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600}
 .mode span{color:var(--muted);font-size:15px}
-.mgroup{grid-column:1/-1;font-size:17px;margin:6px 0 -4px;font-family:Fredoka,sans-serif;font-weight:600}
-.mgroup span{font-family:inherit;font-size:13.5px;font-weight:700;color:var(--muted);margin-left:6px}
+.modes>.dd-group{grid-column:1/-1;margin:6px 0 -4px}.modes>.dd-group:first-child{margin-top:0}
+/* button + directions standard (2026-12-08): this page loads itsdrdan.css before its own styles, so the shared classes pick up this page's colors here */
+.dd-steps>li>i{background:var(--pink-d)}.dd-group>i{background:var(--lav);color:var(--lav-d)}
+details.dd-tips>summary,.dd-btn-quiet{color:var(--lav-d);border-color:var(--line)}
+.actions>.dd-btn-quiet{min-height:50px}
+.actions .dd-btn{flex:1 1 auto}
 .nowbar{display:none;align-items:center;gap:12px;flex-wrap:wrap}
 .nowbar div{flex:1;min-width:200px}.nowbar .mini{display:block}.nowbar b{font-size:17px}
 .nowbar .chg{font-size:14.5px;padding:8px 14px}
@@ -276,7 +279,8 @@ details.why li.mine{background:#fff3f3;border-radius:8px;padding:2px 6px;margin-
     </div>
     <a class="hublink" href="./">← MCAT Study Hub</a>
   </header>
-  <div class="howrow"><p class="howto">1) Pick a section. 2) Pick a mode. 3) Answer, then read the steps.</p><div id="tourSlot"></div></div>
+  <ol class="dd-steps" aria-label="How to practice"><li><i>1</i><span>Pick a section</span></li><li><i>2</i><span>Pick a mode</span></li><li><i>3</i><span>Answer, then read the steps</span></li></ol>
+  <div class="dd-help"><div id="tourSlot"></div><details class="dd-tips" id="tipsBox"><summary>More tips</summary><ul><li>Pick a section, then a mode. The modes go in order: <b>Learn → Practice → Test yourself</b>.</li><li>Tap a choice, then <b>Check answer</b>. Read the steps, then tap <b>Next question →</b> under the explanation.</li><li>Tap ✕ to cross out a choice you ruled out. <b>Skip ↻</b> gives you a different question in Quick Drill.</li><li>🧪 <b>Periodic table</b> and ⚑ <b>Report</b> are at the top of each question.</li><li>Missed questions come back in <b>Review My Misses</b> after 1, 3 and 7 days.</li></ul></details></div>
 </div>
 
 <div class="card" id="pickCard">
@@ -291,28 +295,29 @@ details.why li.mine{background:#fff3f3;border-radius:8px;padding:2px 6px;margin-
     <button data-sec="ps"><img class="segic" src="https://itsdrdan.github.io/MCAT/assets/sec_ps.webp" alt="" width="22" height="22">Psych/Soc</button>
   </div>
   <div class="modes" id="modes">
-    <h3 class="mgroup">Learn and review <span>untimed, with explanations after each question</span></h3>
+    <h3 class="dd-group"><i>1</i>Learn <small>· the facts to know cold</small></h3>
+    <button class="mode" data-mode="eqs">
+      <div class="ic"><img src="https://itsdrdan.github.io/MCAT/assets/m_must_know.webp" alt="" width="52" height="52"></div>
+      <b>Must-Know Sheet</b><span>Equations, Psych/Soc look-alikes, CARS game plan.</span>
+    </button>
+    <h3 class="dd-group"><i>2</i>Practice <small>· untimed, explained after each question</small></h3>
     <button class="mode on" data-mode="drill">
       <div class="ic"><img src="https://itsdrdan.github.io/MCAT/assets/m_quick_drill.webp" alt="" width="52" height="52"></div>
       <b>Quick Drill</b><span>One question at a time, explained step by step. Science drills mix in a data set (passage with a graph or table) every 5 questions.</span>
     </button>
-    <button class="mode" data-mode="review">
-      <div class="ic"><img src="https://itsdrdan.github.io/MCAT/assets/m_progress.webp" alt="" width="52" height="52"></div>
-      <b>Review My Misses</b><span>Missed questions, including passage questions, come back after 1, 3 and 7 days until they stick.</span>
-    </button>
-    <button class="mode" data-mode="eqs">
-      <div class="ic"><img src="https://itsdrdan.github.io/MCAT/assets/m_must_know.webp" alt="" width="52" height="52"></div>
-      <b>Must-Know Sheet</b><span>Equations, Psych/Soc look-alikes, CARS game plan.</span>
+    <button class="mode" data-mode="passage">
+      <div class="ic"><img src="https://itsdrdan.github.io/MCAT/assets/m_passage_sets.webp" alt="" width="52" height="52"></div>
+      <b>Passage Sets</b><span>Pick a passage with graphs, tables or figures and answer all its questions (CARS: 6–9 per passage, with a guided review at the end).</span>
     </button>
     <button class="mode" data-mode="gym">
       <div class="ic"><img src="https://itsdrdan.github.io/MCAT/assets/m_skill_gym.webp" alt="" width="52" height="52"></div>
       <b>Skill Gym</b><span>No-calculator math and Psych/Soc look-alikes, 10 at a time.</span>
     </button>
-    <h3 class="mgroup">Test yourself <span>passages and timed sets, like test day</span></h3>
-    <button class="mode" data-mode="passage">
-      <div class="ic"><img src="https://itsdrdan.github.io/MCAT/assets/m_passage_sets.webp" alt="" width="52" height="52"></div>
-      <b>Passage Sets</b><span>Pick a passage with graphs, tables or figures and answer all its questions (CARS: 6–9 per passage, with a guided review at the end).</span>
+    <button class="mode" data-mode="review">
+      <div class="ic"><img src="https://itsdrdan.github.io/MCAT/assets/m_progress.webp" alt="" width="52" height="52"></div>
+      <b>Review My Misses</b><span>Missed questions, including passage questions, come back after 1, 3 and 7 days until they stick.</span>
     </button>
+    <h3 class="dd-group"><i>3</i>Test yourself <small>· timed, like test day</small></h3>
     <button class="mode" data-mode="timed">
       <div class="ic"><img src="https://itsdrdan.github.io/MCAT/assets/m_timed.webp" alt="" width="52" height="52"></div>
       <b>Timed Mini-Section</b><span>About 10 questions at real MCAT pace (CARS: 3 full passages).</span>
@@ -717,7 +722,7 @@ function showDrill(){
   const main=`<div class="qhead"><span>${tagFor(subj,unit,q.lv)}${skillTag(q)}</span><span class="qmeta">${reviewing?"Review My Misses · ":""}Question ${drillI+1} of ${drillQ.length}</span></div>
   <div class="qhead sub">${tools(q,subj)}</div>
   ${figHTML(q)}${stemHTML(q)}${optionsHTML(q,order)}
-  <div class="actions"><button class="btn main" id="chk" disabled>Check answer</button><button class="btn ghost" id="skip">Skip</button></div><div id="fb"></div>`;
+  <div class="actions"><button class="btn main dd-btn" id="chk" disabled>Check answer</button><button class="dd-btn-quiet" id="skip" type="button">Skip ↻</button></div><div id="fb"></div>`;
   const ps=pScroll();
   stage.innerHTML=rp?`<div class="pgrid">${passageHTML(rp)}<div>${pfullBtn()}${main}</div></div>`:main;
   pRestore(ps);
@@ -729,7 +734,7 @@ function showDrill(){
     if(chosen===null)return; const ok=chosen===q.a; reveal(root,q,chosen); record(subj,unit,ok,q,chosen,order);
     $("#fb").innerHTML=feedbackHTML(q,ok,order,chosen); $("#chk").textContent="Next question →"; $("#skip").classList.add("hidden");
     if(!ok&&!reviewing){   // a miss: offer one more question on the same unit right away
-      $("#fb").insertAdjacentHTML("beforeend",`<div class="actions"><button class="btn ghost" id="sim">Try another on ${SUBJ[subj].u[unit-1]} →</button><a class="btn ghost" href="./#/learn/${subj}/${unit}" style="text-decoration:none;display:inline-flex;align-items:center">Read the 3-minute lesson</a></div>`);
+      $("#fb").insertAdjacentHTML("beforeend",`<div class="actions"><button class="dd-btn-quiet" id="sim" type="button">Try another on ${SUBJ[subj].u[unit-1]} →</button><a class="dd-btn-quiet" href="./#/learn/${subj}/${unit}">Read the 3-minute lesson</a></div>`);
       $("#sim").onclick=()=>{ const j=drillQ.findIndex((x,k)=>k>drillI&&x.subj===q.subj&&x.unit===q.unit);
         if(j>=0){ const [x]=drillQ.splice(j,1); drillQ.splice(drillI+1,0,x); }
         else { const c=shuffle(Q.filter(x=>x.subj===q.subj&&x.unit===q.unit&&x!==q)); if(c.length) drillQ.splice(drillI+1,0,c[0]); }
@@ -782,9 +787,13 @@ function startPassage(){
 }
 /* Next / Check keep the question on screen, also inside Canvas, where this page is one tall frame that never scrolls
    (games/brand/embed.js ddView; call it straight from the tap). Without ddView the old code runs. */
-/* A second Next button at the end of the explanation, so students don't scroll back up (same label as the top one). */
+/* Next question → under the explanation, so students don't scroll back up. Button standard (2026-12-08): one filled
+   button at a time, so Check answer (now Next) and Skip hide at the top; this button clicks it. Each new question
+   draws a fresh Check answer. */
 function lowerNext(box,f){ const c=$("#chk"); if(!f||!c||!f.textContent.trim()||f.querySelector(".fbnext")) return;
-  f.insertAdjacentHTML("beforeend",`<div class="actions fbnext"><button class="btn main" type="button">${c.textContent}</button></div>`);
+  f.insertAdjacentHTML("beforeend",`<div class="actions fbnext"><button class="btn main dd-btn dd-wide" type="button">${c.textContent}</button></div>`);
+  const had=document.activeElement===c; c.classList.add("hidden"); const sk=$("#skip"); if(sk) sk.classList.add("hidden");
+  if(had) try{ f.querySelector(".fbnext button").focus({preventScroll:true}); }catch(e){}
   f.querySelector(".fbnext button").onclick=()=>{ c.click(); if(window.ddView){ const go=()=>ddView.toQuestion(box,{behavior:"auto"}); go(); if(window.self===window.top) setTimeout(go,250); } };
 }
 function fbView(box){ box=box||stage; const f=box.querySelector("#fb"); lowerNext(box,f); if(window.ddView&&f&&f.textContent.trim()) ddView.reveal(f,{keep:box.querySelector(".stem")||box}); }
@@ -810,7 +819,7 @@ function showPQ(){
   <div class="qhead"><span><span class="tag ${p.s}">${carsDrill?"Quick Drill · ":rotP?"Data set · ":""}Question ${pI+1} of ${p.qs.length}</span>${skill}</span><button class="linkbtn" id="backP">${carsDrill?"Pick a passage":rotP?"Skip this data set →":"← Passages"}</button></div>
   <div class="qhead sub">${tools(q,p.subj)}</div>
   ${stemHTML(q)}${optionsHTML(q,order)}
-  <div class="actions"><button class="btn main" id="chk" disabled>Check answer</button></div><div id="fb"></div></div></div>`;
+  <div class="actions"><button class="btn main dd-btn" id="chk" disabled>Check answer</button></div><div id="fb"></div></div></div>`;
   pRestore(ps);
   $("#backP").onclick=rotP?()=>{rotP=false;showDrill();toStage();}:startPassage;
   const root=stage.querySelector(".opts");
@@ -1273,7 +1282,7 @@ function gymNext(){
   const q={...g,id:null}; curQ=null;
   body.innerHTML=`<div class="qhead"><span><span class="tag ${GYM.kind==="math"?"cp":"ps"}">${GYM.kind==="math"?"No-Calculator Math":"Look-Alikes"}</span></span><span class="qmeta">Question ${GYM.n+1} of 10 · ${GYM.c} correct</span></div>
   <div class="stem">${fmtStem(q.q)}</div>${optionsHTML(q,order)}
-  <div class="actions"><button class="btn main" id="chk" disabled>Check answer</button></div><div id="fb"></div>`;
+  <div class="actions"><button class="btn main dd-btn" id="chk" disabled>Check answer</button></div><div id="fb"></div>`;
   const root=body.querySelector(".opts");
   wireOptions(root,oi=>{chosen=oi;$("#chk").disabled=false;});
   $("#chk").onclick=()=>{
@@ -1501,11 +1510,12 @@ $("#bkFile").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(!f) 
 /* First-time tour (shared tour.v2.js). Runs on its own once, for a new student who opened the app without a deep link. */
 if(window.ddTour) ddTour.init({id:"premedpulse",button:"#tourSlot",isNew:()=>!S.ans,
   auto:()=>!params.get("mode")&&!params.get("section")&&!params.get("subj"),steps:[
+  ["#tipsBox","Short on time? The three steps above are all you need. <b>More tips</b> has the rest: crossing out choices, Skip, the periodic table and Review My Misses."],
   ["#secSeg","Pick a section to practice, or keep <b>All 4 sections</b> for a mix."],
   ["#nowBar","This is what you're practicing now. Tap <b>Change mode or topic</b> to switch."],
-  ["#modes","The modes. <b>Learn and review</b> is untimed, with an explanation after every question; <b>Review My Misses</b> brings misses back after 1, 3 and 7 days. <b>Test yourself</b> is passages and timed sets, up to a full-length exam."],
+  ["#modes","The modes go in order: <b>Learn</b> (the Must-Know Sheet), then <b>Practice</b> (untimed, with an explanation after every question; <b>Review My Misses</b> brings misses back after 1, 3 and 7 days), then <b>Test yourself</b> (timed sets, up to a full-length exam)."],
   ["#topicBox","Want one topic? Open this to pick a subject, unit and level."],
-  ["#stage","Your practice shows here. On a question, tap ✕ to cross out a choice you ruled out, then <b>Check answer</b> and read the steps. 🧪 <b>Periodic table</b> and ⚑ <b>Report</b> are at the top."],
+  ["#stage","Your practice shows here. On a question, tap ✕ to cross out a choice you ruled out, then <b>Check answer</b> and read the steps. <b>Next question →</b> is right under the explanation. In Quick Drill, <b>Skip ↻</b> gives you a different question. 🧪 <b>Periodic table</b> and ⚑ <b>Report</b> are at the top."],
   ["#progCard","<b>Your progress</b>: XP, streaks, accuracy by AAMC skill and topic, and achievements. <b>Back up or move my progress</b> takes it to another device. Saved on this device."]]});
 
 </script>

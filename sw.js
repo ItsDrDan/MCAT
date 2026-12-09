@@ -8,6 +8,9 @@ const ART_CACHE = "mcat-art-1"; // kept across updates so pictures download once
 const CORE = ["./", "index.html", "practice.html"];
 const DATA = ["data/bank/q-gc.js?v=d3f0a5e492", "data/bank/q-oc.js?v=d3f0a5e492", "data/bank/q-pm.js?v=d3f0a5e492", "data/bank/q-bc.js?v=d3f0a5e492", "data/bank/q-bio.js?v=d3f0a5e492", "data/bank/q-beh.js?v=d3f0a5e492", "data/bank/q-cars.js?v=d3f0a5e492", "data/bank/p-cp.js?v=d3f0a5e492", "data/bank/p-cars.js?v=d3f0a5e492", "data/bank/p-bb.js?v=d3f0a5e492", "data/bank/p-ps.js?v=d3f0a5e492", "data/daily.json", "data/search.json", "data/learn.json"];
 const ART = ["assets/b_bb10.webp", "assets/b_cars10.webp", "assets/b_century.webp", "assets/b_clock.webp", "assets/b_cp10.webp", "assets/b_first.webp", "assets/b_full.webp", "assets/b_pass.webp", "assets/b_ps10.webp", "assets/b_round.webp", "assets/b_s10.webp", "assets/b_s5.webp", "assets/dg/learn_dgA_brain.webp", "assets/dg/learn_dgA_gi.webp", "assets/dg/learn_dgA_heart.webp", "assets/dg/learn_dgA_neuron.webp", "assets/dg/learn_dgA_resp.webp", "assets/dg/learn_dgB_endocrine.webp", "assets/dg/learn_dgB_nephron.webp", "assets/dg/learn_dgB_sarcomere.webp", "assets/dg/learn_dgB_skin.webp", "assets/dg/learn_dgC_cell.webp", "assets/dg/learn_dgC_express.webp", "assets/dg/learn_dgC_microbes.webp", "assets/dg/learn_dgC_mitosis.webp", "assets/dg/ox_eye.jpg", "assets/dg/ox_juxtaglomerular.jpg", "assets/dg/ox_muscle_fibers.jpg", "assets/dg/ox_nephron_blood_flow.jpg", "assets/dg/ox_thick_thin_filaments.jpg", "assets/hero.webp", "assets/icon_hub_180.png", "assets/icon_hub_32.png", "assets/icon_pulse_180.png", "assets/icon_pulse_32.png", "assets/logo_hub.webp", "assets/logo_pulse.webp", "assets/m_daily5.webp", "assets/m_full_length.webp", "assets/m_must_know.webp", "assets/m_passage_sets.webp", "assets/m_progress.webp", "assets/m_quick_drill.webp", "assets/m_real_exam.webp", "assets/m_search.webp", "assets/m_skill_gym.webp", "assets/m_study_plan.webp", "assets/m_timed.webp", "assets/og.png", "assets/pulse_correct.webp", "assets/pulse_idle.webp", "assets/pulse_oops.webp", "assets/pulse_reading.webp", "assets/pulse_thinking.webp", "assets/pulse_victory.webp", "assets/sec_bb.webp", "assets/sec_cars.webp", "assets/sec_cp.webp", "assets/sec_ps.webp"];
+// Shared ItsDrDan stylesheet (the standard buttons, directions and mode groups): saved at install, so offline the
+// buttons keep their look from the very first visit. Same site in production; updated network-first like the pages.
+const BRAND = ["../games/brand/itsdrdan.css"];
 const SLOW_MS = 4000;
 
 self.addEventListener("install", e => {
@@ -17,6 +20,7 @@ self.addEventListener("install", e => {
     await c.addAll(CORE.map(u => new Request(u, {cache: "reload"})));
     // bank files are versioned, so the copy the page just downloaded (HTTP cache) is the right one: no second download
     for (const u of DATA) { try { const r = await fetch(u); if (r.ok) await c.put(u, r); } catch (err) { /* saved later when used */ } }
+    for (const u of BRAND) { const url = new URL(u, self.registration.scope).href; try { const r = await fetch(url); if (r.ok) await c.put(url, r); } catch (err) { /* saved later when used */ } }
     await self.skipWaiting();
   })());
 });

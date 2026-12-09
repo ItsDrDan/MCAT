@@ -420,13 +420,21 @@ function home(){
         <div class="card" id="waysCard">
           <div class="kicker">Ways to practice</div>
           <h2 style="font-size:24px;margin-bottom:4px">Inside Pre-Med Pulse</h2>
-          <p class="mini" style="margin:0 0 6px">Pre-Med Pulse is the practice app. Listed from easiest to most test-like.</p>
+          <p class="mini" style="margin:0 0 6px">Pre-Med Pulse is the practice app. Go in order: learn it, practice it, then test yourself.</p>
+          <h3 class="dd-group"><i>1</i>Learn</h3>
+          <ul class="reslist">
+            <li class="mi"><img src="assets/m_search.webp" alt=""><div><a href="#/learn">3-minute lessons</a><span>One short lesson per unit, here on the hub. Read it before you practice a new topic.</span></div></li>
+            <li class="mi"><img src="assets/m_must_know.webp" alt=""><div><a href="${practice({mode:"eqs"})}">Must-Know Sheet</a><span>The equations and facts to memorize. There is no equation sheet on test day.</span></div></li>
+          </ul>
+          <h3 class="dd-group"><i>2</i>Practice</h3>
           <ul class="reslist">
             <li class="mi"><img src="assets/m_quick_drill.webp" alt=""><div><a href="${practice({mode:"drill"})}">Quick Drill</a><span>One question at a time, with step-by-step explanations. Best while you are learning a unit.</span></div></li>
             <li class="mi"><img src="assets/m_passage_sets.webp" alt=""><div><a href="${practice({mode:"passage"})}">Passage Sets</a><span>MCAT-style passages with 4–9 questions each. CARS passages end with a guided review of the argument.</span></div></li>
+          </ul>
+          <h3 class="dd-group"><i>3</i>Test yourself</h3>
+          <ul class="reslist">
             <li class="mi"><img src="assets/m_timed.webp" alt=""><div><a href="${practice({mode:"timed"})}">Timed Mini-Section</a><span>Practice at test pace (about 95 seconds a question).</span></div></li>
             <li class="mi"><img src="assets/m_full_length.webp" alt=""><div><a href="${practice({mode:"full"})}">Mini Full-Length</a><span>All four sections in real test order, with breaks.</span></div></li>
-            <li class="mi"><img src="assets/m_must_know.webp" alt=""><div><a href="${practice({mode:"eqs"})}">Must-Know Sheet</a><span>The equations and facts to memorize. There is no equation sheet on test day.</span></div></li>
           </ul>
         </div>
       </div>
@@ -649,7 +657,7 @@ async function daily(){
         <div class="stem">${String(q.q).replace(/\n\n/g,"<br><br>")}</div>
         <div id="opts" role="group" aria-label="Answer choices">${o.map((oi,k)=>`<button class="opt" aria-pressed="false" data-k="${oi}"><span class="l">${"ABCD"[k]}</span><span>${q.o[oi]}</span></button>`).join("")}</div>
         <div id="fb" aria-live="polite"></div>
-        <div class="qact"><button class="btn" id="chk" disabled>Check</button></div>
+        <div class="qact"><button class="btn dd-btn" id="chk" disabled>Check answer</button></div>
       </div></div>`;
     const btns=[...document.querySelectorAll(".opt")];
     btns.forEach(b=>b.onclick=()=>{if(chosen!==null&&$("#chk").dataset.done)return;btns.forEach(x=>{x.classList.remove("sel");x.setAttribute("aria-pressed","false");});b.classList.add("sel");b.setAttribute("aria-pressed","true");chosen=+b.dataset.k;$("#chk").disabled=false;});
@@ -844,7 +852,7 @@ if(window.ddTour) ddTour.init({id:"mcathub",button:"#tourSlot",
   ["#startSteps","Start here: today's <b>Daily 5</b>, then a <b>study plan</b> built around your test date, then practice by section."],
   ["#secGrid","The four MCAT sections, in test-day order. Open one to see its units, lessons and practice buttons."],
   ["#progCard","<b>Your progress</b>: your score and weakest units show up here once you answer a few questions. Saved on this device."],
-  ["#waysCard","Practice happens in <b>Pre-Med Pulse</b>, the practice app. Its modes go from Quick Drill to timed, test-day-style sets."]]});
+  ["#waysCard","Ways to study, in order: <b>Learn</b> (3-minute lessons, the Must-Know Sheet), <b>Practice</b> (Quick Drill, Passage Sets) and <b>Test yourself</b> (timed sets). Practice happens in <b>Pre-Med Pulse</b>, the practice app."]]});
 </script>
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
