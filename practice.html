@@ -139,12 +139,12 @@ table.data th{background:var(--lav)}
 .dot.bad{background:var(--red);border-color:var(--red-d)}
 
 /* progress */
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
 .stat{background:#faf8ff;border-radius:14px;padding:12px;text-align:center}
 .stat b{display:block;font-family:Fredoka,sans-serif;font-size:26px;color:var(--lav-d)}
 .xpbar{height:14px;background:var(--lav);border-radius:999px;overflow:hidden;margin:8px 0 4px}
 .xpbar i{display:block;height:100%;background:linear-gradient(90deg,#f49ac1,#a58cf0);width:0;transition:width .4s}
-.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px;margin-top:10px}
 .badge{border:2px dashed var(--line);border-radius:14px;padding:10px;text-align:center;font-size:14px;color:var(--muted)}
 .badge.got{border-style:solid;border-color:#f0b429;background:#fffaeb;color:var(--ink)}
 .badge .bi{font-size:26px;filter:grayscale(1);opacity:.5}
@@ -205,6 +205,8 @@ footer{font-size:13px;color:var(--muted);text-align:center;padding:10px 16px 30p
 .hidden{display:none!important}
 .qfig{margin:4px 0 14px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;text-align:center;overflow-x:auto}
 .qfig svg{height:auto;display:inline-block}
+@media(max-width:600px){.qfig{cursor:zoom-in}.qfig::after{content:"Tap the figure to zoom in";display:block;font-size:12px;color:var(--muted,#6b6585);margin-top:4px}
+  .qfig.big{cursor:zoom-out;text-align:left}.qfig.big::after{content:"Swipe sideways to see it all · tap to zoom out"}.qfig.big svg{min-width:620px;max-width:none!important}}
 .qfig table.data{margin:0 auto}
 .sel{font:inherit;font-weight:700;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;background:#fff;max-width:100%}
 .sel:disabled{opacity:.5}
@@ -336,7 +338,7 @@ details.why li.mine{background:#fff3f3;border-radius:8px;padding:2px 6px;margin-
   </div>
 </div>
 
-<div class="card" id="stage"><div role="status" style="text-align:center;padding:24px 8px"><img src="https://itsdrdan.github.io/MCAT/assets/pulse_reading.webp" alt="" width="110" height="110" style="height:auto"><h2 style="font-size:21px;margin:8px 0 4px">Loading 9,000+ practice questions…</h2><p class="mini" style="max-width:460px;margin:0 auto">The first visit downloads the whole question bank (about 3.5 MB), which can take up to 20 seconds on a slow connection. After that, your browser keeps a copy, so the next visit opens in about a second.</p></div></div>
+<div class="card" id="stage"><div role="status" style="text-align:center;padding:24px 8px"><img src="https://itsdrdan.github.io/MCAT/assets/pulse_reading.webp" alt="" width="110" height="110" style="height:auto"><h2 style="font-size:21px;margin:8px 0 4px">Loading 9,200+ practice questions…</h2><p class="mini" style="max-width:460px;margin:0 auto">The first visit downloads the whole question bank (about 3.5 MB), which can take up to 20 seconds on a slow connection. After that, your browser keeps a copy, so the next visit opens in about a second.</p></div></div>
 
 <div class="card" id="progCard">
   <h2 style="font-size:22px">Your progress</h2>
@@ -381,7 +383,7 @@ details.why li.mine{background:#fff3f3;border-radius:8px;padding:2px 6px;margin-
    The bank is split into data/bank/q-<subject>.js and p-<section>.js. We load what the current mode needs first,
    show a question as soon as it arrives, then fetch the rest in the background. BANKV is written by
    tools/build_hub_data.py so a new page never pairs with an old saved bank. */
-const BANKV="1d826f5842";
+const BANKV="327f67da2e";
 const BANK=window.BANK||(window.BANK={q:[],p:[],got:{}});
 const CHUNKS={q:["gc","oc","pm","bc","bio","beh","cars"],p:["cp","cars","bb","ps"]};
 const ALLCHUNKS=CHUNKS.q.map(s=>"q-"+s).concat(CHUNKS.p.map(s=>"p-"+s));
@@ -655,7 +657,7 @@ function syncPressed(){ document.querySelectorAll("#secSeg button").forEach(x=>x
 function setPicked(on,scroll){ const c=$("#pickCard"); c.classList.toggle("picked",on); $("#changeBtn").setAttribute("aria-expanded",String(!on)); $("#nowText").textContent=nowLabel(); syncPressed(); if(scroll){ const y=c.getBoundingClientRect().top+scrollY-8; if(Math.abs(scrollY-y)>40) scrollTo({top:y,behavior:"smooth"}); } }
 $("#changeBtn").onclick=()=>{ const open=$("#pickCard").classList.contains("picked"); setPicked(!open,false); if(open) $("#modes .mode.on").focus(); };
 let resetArmed=false;
-$("#resetBtn").onclick=()=>{ if(!resetArmed){resetArmed=true;$("#resetBtn").textContent="Tap again to confirm reset";setTimeout(()=>{resetArmed=false;$("#resetBtn").textContent="Reset my progress";},4000);return;} resetArmed=false;$("#resetBtn").textContent="Reset my progress";S=fresh();save();renderProgress();toast("Progress reset.");};
+$("#resetBtn").onclick=()=>{ if(!resetArmed){resetArmed=true;$("#resetBtn").textContent="Tap again to confirm reset";setTimeout(()=>{resetArmed=false;$("#resetBtn").textContent="Reset my progress";},4000);return;} resetArmed=false;$("#resetBtn").textContent="Reset my progress";S=fresh();save();clearExam();examNote();renderProgress();toast("Progress reset. Your study plan and Daily 5 streak on the hub are kept.");};
 
 /* ---------- Shared question UI ---------- */
 function optionsHTML(q,order){
@@ -865,7 +867,7 @@ function showTQ(){
   const ps=pScroll();
   stage.innerHTML=`<div class="qhead"><span class="qmeta">${T.title} · Question ${i+1} of ${T.items.length}${T.rv?` · <b>reviewing ${T.rvName}</b>`:""}</span>${clockHTML()}</div>
   <div class="qhead sub"><span class="xbar"><button class="toolbtn" data-mk="hl" title="Select text, then Highlight (Alt+H)"><mark class="hl"><u>H</u>ighlight</mark></button><button class="toolbtn" data-mk="st" title="Select text, then Strikethrough (Alt+S)"><s><u>S</u>trikethrough</s></button><button class="toolbtn" id="navb" title="See every question's status (Alt+V)">Na<u>v</u>igation</button><button class="toolbtn" id="kbb" title="Keyboard shortcuts">⌨ Shortcuts</button></span>${tools(q,it.subj)}</div>
-  ${T.real?"":`<div class="dots">${T.items.map((_,k)=>`<button class="dot ${T.ans[k]!==null?"ans":""} ${k===i?"cur":""} ${T.flag[k]?"flag":""}" data-k="${k}">${k+1}</button>`).join("")}</div>`}
+  ${T.real?"":`<div class="dots">${T.items.map((_,k)=>`<button class="dot ${T.ans[k]!==null?"ans":""} ${k===i?"cur":""} ${T.flag[k]?"flag":""}" data-k="${k}" aria-label="Question ${k+1}${T.ans[k]!==null?", answered":", not answered"}${T.flag[k]?", flagged":""}"${k===i?' aria-current="true"':""}>${k+1}</button>`).join("")}</div>`}
   ${it.p?`<div class="pgrid"><div class="passage" data-hl="p:${it.p.id}"><div class="phdr">${T.hdr[i]}</div>${it.p.text}</div><div>${pfullBtn()}${body}</div></div>`:body}
   <div class="actions"><button class="btn ghost" id="prev" ${i===0?"disabled":""}>← <u>P</u>revious</button><button class="btn alt" id="flag">${T.flag[i]?"Un<u>f</u>lag":"<u>F</u>lag for review"}</button><button class="btn ghost" id="next">${T.rv?(T.rv.find(k=>k>i)==null?"<u>N</u>ext: review screen":"<u>N</u>ext "+T.rvName+" →"):(i===T.items.length-1?"<u>N</u>ext: review screen":"<u>N</u>ext →")}</button><button class="btn main" id="end">End section</button></div>`;
   pRestore(ps);
@@ -889,7 +891,7 @@ function showReview(){
   stage.innerHTML=`<div class="qhead"><h2 style="font-size:22px">Review screen: ${T.title}</h2>${clockHTML()}</div>
   <p>${blank} incomplete · ${flagged} flagged. Tap a number to jump to it, review a group in order, or submit.</p>
   <div class="actions" style="margin-top:4px"><button class="btn ghost" id="rvAll">Review <u>a</u>ll</button><button class="btn alt" id="rvInc" ${blank?"":"disabled"}>Review <u>i</u>ncomplete (${blank})</button><button class="btn alt" id="rvFlag" ${flagged?"":"disabled"}>Review flagged (${flagged}) <span class="mini">Alt+R</span></button></div>
-  <div class="dots">${T.items.map((_,k)=>`<button class="dot ${T.ans[k]!==null?"ans":""} ${T.flag[k]?"flag":""}" data-k="${k}">${k+1}</button>`).join("")}</div>
+  <div class="dots">${T.items.map((_,k)=>`<button class="dot ${T.ans[k]!==null?"ans":""} ${T.flag[k]?"flag":""}" data-k="${k}" aria-label="Question ${k+1}${T.ans[k]!==null?", answered":", not answered"}${T.flag[k]?", flagged":""}">${k+1}</button>`).join("")}</div>
   <div class="actions"><button class="btn main" id="submit"><u>E</u>nd section</button></div>`;
   stage.querySelectorAll(".dot").forEach(d=>d.onclick=()=>{T.i=+d.dataset.k;showTQ();toStage();});
   const go=(list,name)=>{if(!list.length)return;T.rv=list;T.rvName=name;T.i=list[0];showTQ();toStage();};
@@ -1191,7 +1193,7 @@ const MATH=[
    const r=mcFrom([rm,re],[[rm,re+1],[rm,m+n],norm(a/b,re-1),norm(b/a,n-m)],f);
    return {q:`(${sci(an,ae)}) ÷ (${sci(b,n)}) = ?`,...r,e:[`Divide the numbers: ${an} ÷ ${b} = ${+(an/b).toFixed(3)}.`,`Subtract the exponents: ${ae} − (${n}) = ${ae-n}.`,`Rewrite: ${sci(rm,re)}.`],t:"Dividing powers of ten: subtract the bottom exponent from the top one."}; },
  ()=>{ const a=pick([1,2,3,5]), n=pick([2,3,4,5,6,7,8,9,10,11,12]); const pH=+(n-LOGS[a]).toFixed(1); const f=x=>x.toFixed(1);
-   const r=mcFrom(pH,[n+LOGS[a],n,n-1+LOGS[a],-(n-LOGS[a])+14],f);
+   const r=mcFrom(pH,[n+LOGS[a],n,n-1+LOGS[a],-(n-LOGS[a])+14,n-1,n+1].filter(x=>x>=0&&x<=14&&Math.abs(x-pH)>0.05),f);   // only real pH values (0 to 14)
    return {q:`A solution has [H⁺] = ${sci(a,-n)} M. Its pH is closest to:`,...r,e:[`pH = −log[H⁺] = ${n} − log ${a}.`,a===1?"log 1 = 0, so pH is just the exponent.":`log ${a} ≈ ${LOGS[a]}, so pH ≈ ${n} − ${LOGS[a]} = ${pH.toFixed(1)}.`],t:"Shortcut: [H⁺] = a × 10⁻ⁿ gives a pH between n − 1 and n. A bigger a means a lower pH."}; },
  ()=>{ const n=pick([3,4,5,6,8,9,10]), a=pick([2,3,5]); const pH=+(n-LOGS[a]).toFixed(1); const f=([x,y])=>sci(x,y);
    const r=mcFrom([a,-n],[[a,-(n-1)],[10-a,-n],[a,n],[1,-Math.round(pH)]],f);
@@ -1212,7 +1214,7 @@ const MATH=[
    const r=mcFrom(v,[tot*100/pct,pct*tot/10,v+tot*0.1],f);
    return {q:`${pct}% of ${tot} = ?`,...r,e:[`${pct}% = ${pct/100}.`,`${pct/100} × ${tot} = ${v}.`],t:"Break percents into easy pieces: 35% = 25% + 10%."}; },
  ()=>{ const up=Math.random()<.6, m=up?pick([2,3]):2; const ratio=up?m**4:1/16; const f=x=>x>=1?`${x} times as much`:`1/${Math.round(1/x)} as much`;
-   const r=mcFrom(ratio,up?[m*4,m**2,m**3]:[1/2,1/4,1/8],f);
+   const r=mcFrom(ratio,up?[m*4,m**2,m**3,m,2*m**4]:[1/2,1/4,1/8],f);   // enough whole-number wrongs that no filler like "11.2 times" is needed
    return {q:`By Poiseuille's law, blood flow ∝ r⁴. If a vessel's radius ${up?"increases by a factor of "+m:"is cut in half"} (pressure difference unchanged), flow becomes:`,...r,e:["Flow ∝ r⁴.",up?`${m}⁴ = ${ratio}, so flow is ${ratio} times as much.`:"(½)⁴ = 1/16, so flow drops to 1/16."],t:"Raise the scale factor to the power in the relationship. Small radius changes cause huge flow changes."}; }
 ];
 function mathQ(){ const g=pick(MATH)(); const order=[0,1,2,3]; return g; }
@@ -1264,7 +1266,7 @@ function gymNext(){
   const body=$("#gymBody");
   if(GYM.n>=10){
     const avg=Math.round(GYM.times.reduce((a,b)=>a+b,0)/GYM.times.length);
-    body.innerHTML=`<img class="pulse" style="float:right;width:110px;height:auto;margin-left:10px" src="${ART}pulse_${GYM.c>=8?"victory":"reading"}.webp" alt=""><h2 style="font-size:24px">Round done: ${GYM.c} / 10</h2><p>Average time: <b>${avg} s</b> per question ${GYM.kind==="math"?(avg<=60?"· test-day pace ✔":"· keep practicing to get under 60 s"):""}.</p><div class="actions"><button class="btn main" id="gAgain">Another round</button></div>`;
+    body.innerHTML=`<img class="pulse" style="float:right;width:110px;height:auto;margin-left:10px" src="${ART}pulse_${GYM.c>=8?"victory":"reading"}.webp" alt=""><h2 style="font-size:24px">Round done: ${GYM.c} / 10</h2><p>Average time: <b>${avg} s</b> per question${GYM.kind==="math"?(avg<=60?" · test-day pace ✔":" · keep practicing to get under 60 s"):""}.</p><div class="actions"><button class="btn main" id="gAgain">Another round</button></div>`;
     $("#gAgain").onclick=()=>startGym(GYM.kind); return;
   }
   const g=GYM.kind==="math"?mathQ():lookQ(); const order=shuffle([0,1,2,3]); let chosen=null; GYM.qt=Date.now();
@@ -1338,7 +1340,7 @@ function examNote(){ let n=$("#examNote"); const sv=mode!=="real"&&savedExam();
   n.innerHTML=`<b>You have a Full-Length Exam in progress</b> (Section ${Math.min(sv.k+1,4)}: ${SECN[sv.order[Math.min(sv.k,3)]]}). It's saved on this device. <button class="linkbtn" type="button" id="examGo">Go to my exam →</button>`;
   $("#examGo").onclick=()=>{ if(!leaveOK())return; const b=document.querySelector('#modes .mode[data-mode="real"]'); if(b) b.click(); toStage(); };
 }
-function startNow(){ examNote(); carsDrill=false; if(T&&!T.done){clearInterval(T.iv);T=null;} curQ=null; if(BR&&BR.iv){clearInterval(BR.iv);BR=null;} FL=FL&&(mode==="full"||mode==="real")?FL:null; ({drill:startDrill,review:startReview,passage:startPassage,timed:startTimed,eqs:startEqs,full:startFull,gym:startGym,real:startReal})[mode](); }
+function startNow(){ examNote(); if(HL) for(const k in HL) delete HL[k];   /* each new set starts with clean passages */ carsDrill=false; if(T&&!T.done){clearInterval(T.iv);T=null;} curQ=null; if(BR&&BR.iv){clearInterval(BR.iv);BR=null;} FL=FL&&(mode==="full"||mode==="real")?FL:null; ({drill:startDrill,review:startReview,passage:startPassage,timed:startTimed,eqs:startEqs,full:startFull,gym:startGym,real:startReal})[mode](); }
 
 document.querySelectorAll("#modes .mode").forEach(x=>x.classList.toggle("on",x.dataset.mode===mode));
 if(["eqs","full","review","gym","real"].includes(mode)) $("#topicBox").classList.add("hidden");
@@ -1349,12 +1351,12 @@ window.onBankData=()=>{ indexBank();
   if(bankReady()){ pruneSrs(); renderFilters(); renderProgress(); registerOffline(); } };
 function loadRest(){ ALLCHUNKS.reduce((pr,n)=>pr.then(()=>loadChunk(n).catch(()=>{})),Promise.resolve()); }
 function registerOffline(){ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")) navigator.serviceWorker.register("sw.js").catch(()=>{}); }
-renderFilters(); renderProgress(); start();
+renderFilters(); try{ const nb=Object.keys(S.badges).length; checkBadges(); if(Object.keys(S.badges).length!==nb) save(); }catch(e){} renderProgress(); start();   // badges earned in the hub's Daily 5 show up here
 setTimeout(loadRest,0);
 setPicked(["subj","unit","mode","section"].some(k=>params.has(k)),false);
 
 /* ---------- Test-day tools: highlight / strikethrough ---------- */
-const HL={};
+var HL={};   // var, not const: startNow() runs before this line on first load
 function hlRestore(){ stage.querySelectorAll("[data-hl]").forEach(el=>{ const k=el.dataset.hl; if(HL[k]!=null&&el.dataset.hlDone!=="1"){el.innerHTML=HL[k];} el.dataset.hlDone="1"; }); }
 new MutationObserver(hlRestore).observe(stage,{childList:true,subtree:true});
 const selbar=document.createElement("div"); selbar.className="selbar hidden";
@@ -1392,6 +1394,7 @@ function applyMark(act){
   host.querySelectorAll("mark.hl:empty,s.st:empty").forEach(x=>x.remove());
   HL[host.dataset.hl]=host.innerHTML; window.getSelection().removeAllRanges(); selbar.classList.add("hidden"); selRange=null;
 }
+stage.addEventListener("click",e=>{ const f=e.target.closest(".qfig"); if(f&&f.querySelector("svg")&&matchMedia("(max-width:600px)").matches&&!(window.getSelection&&!window.getSelection().isCollapsed)) f.classList.toggle("big"); });   // phones: tap a figure to read small axis labels
 stage.addEventListener("click",e=>{
   const m=e.target.closest("mark.hl,s.st"); if(!m)return; const host=m.closest("[data-hl]"); if(!host)return;
   if(window.getSelection&&!window.getSelection().isCollapsed)return;
@@ -1475,7 +1478,7 @@ $("#logMiss").onchange=renderLog;
 $("#bkSave").onclick=()=>{ save(); const data={}; BK.forEach(k=>{ try{ const v=localStorage.getItem(k); if(v!=null) data[k]=v; }catch(e){} });
   if(!Object.keys(data).length){ toast("Nothing is saved in this browser yet."); return; }
   const url=URL.createObjectURL(new Blob([JSON.stringify({app:"itsdrdan-mcat",v:1,saved:new Date().toISOString(),data})],{type:"application/json"}));
-  const a=document.createElement("a"); a.href=url; a.download="mcat-progress-"+new Date().toISOString().slice(0,10)+".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000);
+  const a=document.createElement("a"); a.href=url; a.download="mcat-progress-"+(d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"))(new Date())+".json";   // local date, not UTC document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000);
   toast("Backup file saved to your downloads."); };
 $("#bkFile").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(!f) return; const rd=new FileReader();
   rd.onload=()=>{ let o=null, n=0;
