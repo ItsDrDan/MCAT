@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MCAT Study Hub · ItsDrDan</title>
 <meta name="description" content="Free MCAT study hub: original practice questions for all four sections, a Daily 5, and a week-by-week study plan.">
 <link rel="icon" href="assets/icon_hub_32.png">
@@ -279,6 +279,27 @@ details.faq p{margin:8px 0 2px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 button{color:inherit}
 </style>
+<style id="dd-safe-area">
+/* Sideways phones (2026-12-18): notch-safe padding, and in landscape the top bar scrolls away instead of covering
+   a third of the screen. Portrait and desktop keep their layout. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.top{padding-top:env(safe-area-inset-top,0px)}
+.rpline{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:8px 0;font-weight:700}
+@media (orientation:landscape) and (max-height:500px){
+  html,body{overflow-x:clip}
+  .top{position:static;backdrop-filter:none}
+  .top .wrap{height:54px}
+  .wrap{padding-left:14px;padding-right:14px}
+  .hero .wrap{padding-top:22px;padding-bottom:22px}
+  .hero h1{font-size:clamp(26px,4.4vw,40px)}
+  .hero p.lead{margin:10px 0 14px}
+  section.blk{padding-top:20px}
+  .quiz{margin:12px auto}
+  .qfig svg{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);width:auto}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
 </head>
 <body>
@@ -313,6 +334,7 @@ button{color:inherit}
 </footer>
 
 <script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script>
+<script src="https://itsdrdan.github.io/games/brand/replay.v1.js" onerror="var s=document.createElement('script');s.src='../games/brand/replay.v1.js';document.head.appendChild(s)"></script><!-- shared replay: 📅 day streak + Review My Misses, the same record as Pre-Med Pulse -->
 <script>
 "use strict";
 const HUB={"units":{"gc":["Atomic structure","Periodic trends","Bonding & intermolecular forces","Moles & stoichiometry","Kinetics","Equilibrium","Thermochemistry","Gases","Solutions","Acids & bases","Redox","Electrochemistry"],"oc":["Naming","Isomers & stereochemistry","Bonding & hybridization","How organic reactions work","Alcohols","Aldehydes & ketones","Enols & enolates","Carboxylic acids","Acid derivatives","Nitrogen & phosphorus compounds","Spectroscopy","Separations & purification"],"pm":["Motion & forces","Work & energy","Thermodynamics","Fluids","Electrostatics & magnetism","Circuits","Waves & sound","Light & optics","Atomic & nuclear","Math & estimation","Research design","Data & statistics"],"bc":["Amino acids & proteins","Enzymes","Protein function & analysis","Carbohydrates","Lipids","DNA & biotechnology","RNA & the genetic code","Membranes","Glycolysis & gluconeogenesis","Citric acid cycle & ETC","Lipid & amino acid metabolism","Bioenergetics & regulation"],"bio":["Cells & microbes","Cell division & reproduction","Development","Nervous system","Endocrine system","Respiratory system","Cardiovascular system","Immune system","Digestive system","Kidney & homeostasis","Muscles, bones & skin","Genetics & evolution"],"beh":["Biology & behavior","Sensation & perception","Learning & memory","Cognition, consciousness & language","Motivation, emotion & stress","Identity & personality","Psychological disorders","Social processes & attitudes","Social interaction","Social thinking","Social structure & demographics","Stratification & health disparities"],"cars":["Humanities passages","Social science passages","Quick reasoning drills"]},"sn":{"gc":"General Chemistry","oc":"Organic Chemistry","pm":"Physics & Math","bc":"Biochemistry","bio":"Biology","beh":"Behavioral Sciences","cars":"CARS"},"counts":{"gc":[98,97,91,92,132,109,101,112,101,121,93,99],"oc":[98,100,90,101,96,97,103,93,87,91,111,90],"pm":[108,103,93,117,104,117,94,122,104,80,97,112],"bc":[98,152,131,92,87,118,98,98,98,98,112,98],"bio":[133,138,121,163,122,137,141,126,112,134,129,165],"beh":[142,156,167,141,144,138,143,141,124,134,129,149],"cars":[489,463,75]},"pcount":{"gc":[4,3,3,3,7,5,4,5,4,7,3,4],"oc":[3,3,3,4,4,4,5,3,2,3,4,3],"pm":[4,5,3,8,5,6,3,7,3,1,4,4],"bc":[4,9,8,3,2,7,4,4,4,4,6,4],"bio":[7,9,7,10,7,9,9,9,6,9,8,13],"beh":[9,9,13,9,10,9,9,11,9,9,9,11],"cars":[63,59,0]},"subjCount":{"gc":1246,"oc":1157,"pm":1251,"bc":1280,"bio":1621,"beh":1708,"cars":1027},"secCount":{"cp":4934,"cars":1027,"bb":2901,"ps":1708},"total":9290,"passages":547};
@@ -347,6 +369,14 @@ const BOOK2={beh:["OpenStax Introduction to Sociology 3e","https://openstax.org/
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 const GKEY="premedpulse_v2", DKEY="mcathub_daily_v1", PKEY="mcathub_plan_v1";
 const stats=()=>LS.get(GKEY,{xp:0,ans:0,cor:0,streak:0,best:0,subj:{},units:{},badges:{}});
+/* Review My Misses + 📅 day streak: the same ddReplay record ("ddReplay.mcat") Pre-Med Pulse uses (same options there).
+   Pre-Med Pulse moves any older premedpulse_v2 .srs misses into it; until then they are counted here too. */
+let RPI=null;
+function replay(){ if(!RPI&&window.ddReplay) RPI=ddReplay.create({id:"mcat",mistakesMax:2000,skills:s=>({label:(HUB.sn&&HUB.sn[s])||s})}); return RPI; }
+function rpHTML(st){ const R=replay(), old=st.srs||{}, ids=Object.keys(old), od=ids.filter(id=>old[id].due<=Date.now()).length;
+  const c=R?R.counts():{due:0,waiting:0,checkups:0}, d=c.due+od, n=d+c.waiting+c.checkups+(ids.length-od);
+  const streak=R&&R.streak().n?`<span>${R.streakText()}</span>`:"";
+  return n?`<div class="srsbox">${streak?streak+" · ":""}<b>${d}</b> missed question${d===1?"":"s"} due for review${d?"":" today"} · ${n} saved <a class="btn sm" href="practice.html?mode=review">Review My Misses →</a></div>`:(streak?`<div class="rpline">${streak}</div>`:""); }
 const practice=(o)=>"practice.html?"+new URLSearchParams(o).toString();
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
 const fmt=n=>n.toLocaleString("en-US");
@@ -485,7 +515,7 @@ function progressHTML(st){
   const rows=Object.entries(st.units).filter(([k,v])=>v.a>=5).map(([k,v])=>{const [s,u]=k.split(":");const r=v.r||"";return {s,u:+u,p:v.c/v.a,a:v.a,c:v.c,rn:r.length,rc:r.split("1").length-1};}).filter(r=>HUB.units[r.s]).sort((a,b)=>a.p-b.p).slice(0,5);
   return `<img class="cardart" src="assets/m_progress.webp" alt=""><div class="kicker">Your progress</div>
   <div class="statrow"><div><b>${fmt(st.ans)}</b><span>answered</span></div><div><b>${Math.round(st.cor/st.ans*100)}%</b><span>correct</span></div><div><b>${fmt(st.xp||0)}</b><span>XP</span></div><div><b>${Object.keys(st.units).length}</b><span>units tried</span></div></div>
-  ${(()=>{const sr=st.srs||{},n=Object.keys(sr).length,d=Object.values(sr).filter(r=>r.due<=Date.now()).length;return n?`<div class="srsbox"><b>${d}</b> missed question${d===1?"":"s"} due for review${d?"":" today"} · ${n} in your queue <a class="btn sm" href="practice.html?mode=review">Review My Misses →</a></div>`:"";})()}
+  ${rpHTML(st)}
   ${rows.length?`<div style="font-weight:800;margin:6px 0 2px">Study these next (weakest first)</div>`+rows.map(r=>`<div class="weak s-${SEC_OF[r.s]}"><span class="tag">${HUB.sn[r.s]}</span><span class="nm">${esc(HUB.units[r.s][r.u-1])}</span><span class="bar"><i style="width:${Math.round(r.p*100)}%"></i></span><b style="width:42px;text-align:right">${Math.round(r.p*100)}%</b><a class="btn sm ghost" href="${practice({subj:r.s,unit:r.u})}">Practice</a><span class="ev">${r.c} of ${r.a} right${r.rn>=5?` · ${r.rc} of your last ${r.rn}`:""}</span></div>`).join(""):`<p class="mini">Answer at least 5 questions in a unit to see it ranked here. Fewer than that can't show much yet.</p>`}`;
 }
 
@@ -609,7 +639,9 @@ function logAnswer(q,ok,pick){
   const k=q.subj+":"+q.unit; const u=S.units[k]||(S.units[k]={a:0,c:0}); u.a++; if(ok)u.c++; u.r=((u.r||"")+(ok?1:0)).slice(-12);
   if(q.id){ const L=S.log||(S.log=[]); L.push([q.id,ok?1:0,pick==null?-1:pick]); if(L.length>300) L.splice(0,L.length-300); }
   if(q.k){S.skills=S.skills||{};const sk=S.skills[q.k]||(S.skills[q.k]={a:0,c:0});sk.a++;if(ok)sk.c++;}
-  if(!ok&&q.id){S.srs=S.srs||{};S.srs[q.id]={b:0,due:Date.now()+864e5};}
+  const R=replay();
+  if(R&&q.id) R.answer(q.id,ok,{skill:q.subj,data:{c:"q-"+q.subj}});   // misses come back in Review My Misses; right on a due one moves it forward
+  else if(!ok&&q.id){S.srs=S.srs||{};S.srs[q.id]={b:0,due:Date.now()+864e5};}   // replay.v1.js didn't load: Pre-Med Pulse moves these in later
   LS.set(GKEY,S);
   try{ if(window.ddTrack) window.ddTrack({game:"mcat",course:"MCAT",mode:"daily5 · "+(HUB.sn[q.subj]||q.subj),topic:(HUB.sn[q.subj]||q.subj)+": "+(HUB.units[q.subj]?HUB.units[q.subj][q.unit-1]:q.unit),correct:!!ok,item:q.id||"",pick:(pick==null?"":pick),key:q.a,ver:qver(q)}); }catch(e){}
   return ok?10+Math.min(S.streak,10):2;
@@ -744,7 +776,7 @@ function itemHTML(it,P){
   const dn=P.done[it.id]; let t="",link="";
   if(it.k==="unit"){const sec=SEC_OF[it.s];t=`<span class="tag s-${sec}" style="background:var(--sbg);color:var(--sc)">${HUB.sn[it.s]}</span> <b>${esc(HUB.units[it.s][it.u-1])}</b> <span class="mini">· read the matching section of ${(BOOK[it.s]||["your textbook"])[0].replace("OpenStax ","")}, then 20+ questions</span>`;link=practice({subj:it.s,unit:it.u});}
   else if(it.k==="cars"){t=`<span class="tag s-cars" style="background:var(--cars-bg);color:var(--cars)">CARS</span> <b>One CARS passage</b> <span class="mini">· timed (about 10 minutes), then read every explanation</span>`;link=practice({section:"cars",mode:"passage"});}
-  else if(it.k==="srs"){t=`<b>Clear Review My Misses</b> <span class="mini">· missed questions come back after 1, 3 and 7 days</span>`;link=practice({mode:"review"});}
+  else if(it.k==="srs"){t=`<b>Clear Review My Misses</b> <span class="mini">· missed questions come back the next day, then in 3 days, until you get them right twice</span>`;link=practice({mode:"review"});}
   else if(it.k==="review"){t=`<b>Review your weakest units</b> <span class="mini">· from the progress panel on the hub</span>`;link="#/";}
   else if(it.k==="timed"){t=`<span class="tag s-${it.sec}" style="background:var(--${it.sec}-bg);color:var(--${it.sec})">${SEC[it.sec].n}</span> <b>Timed mini-section</b>`;link=practice({section:it.sec,mode:"timed"});}
   else if(it.k==="full"){t=`<b>Mini Full-Length</b> <span class="mini">· all four sections in test order, with breaks</span>`;link=practice({mode:"full"});}
@@ -846,6 +878,7 @@ function route(){
 window.addEventListener("hashchange",()=>{ if(window.ddTour&&ddTour.active()) ddTour.end(); });   // a link tapped mid-tour opens a new page: end the tour so its card isn't left pointing at nothing
 window.addEventListener("hashchange",route);
 route();
+addEventListener("ddreplay-ready",()=>{ if(!location.hash||location.hash==="#/") route(); });   // the fallback copy of replay.v1.js arrived late: redraw the streak and misses due
 /* First-time tour (shared tour.v2.js): once, for a new student landing on the home page. Home re-renders, so route() re-adds the button. */
 if(window.ddTour) ddTour.init({id:"mcathub",button:"#tourSlot",
   isNew:()=>{const st=stats();return !st.ans&&!LS.get(PKEY,null)&&!dailyState().days[today()];},
@@ -853,7 +886,7 @@ if(window.ddTour) ddTour.init({id:"mcathub",button:"#tourSlot",
   [".hero .bigsearch","Search any topic, like “buffers”, to find its unit, its 3-minute lesson and practice questions."],
   ["#startSteps","Start here: today's <b>Daily 5</b>, then a <b>study plan</b> built around your test date, then practice by section."],
   ["#secGrid","The four MCAT sections, in test-day order. Open one to see its units, lessons and practice buttons."],
-  ["#progCard","<b>Your progress</b>: your score and weakest units show up here once you answer a few questions. Saved on this device."],
+  ["#progCard","<b>Your progress</b>: your score, 📅 day streak, misses due for review and weakest units show up here once you answer a few questions. Saved on this device."],
   ["#waysCard","Ways to study, in order: <b>Learn</b> (3-minute lessons, the Must-Know Sheet), <b>Practice</b> (Quick Drill, Passage Sets) and <b>Test yourself</b> (timed sets). Practice happens in <b>Pre-Med Pulse</b>, the practice app."]]});
 </script>
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="https://itsdrdan.github.io/MCAT/assets/icon_pulse_32.png">
 <link rel="apple-touch-icon" href="https://itsdrdan.github.io/MCAT/assets/icon_pulse_180.png">
 <meta property="og:title" content="Pre-Med Pulse: free MCAT practice by ItsDrDan">
@@ -266,6 +266,54 @@ details.why li.mine{background:#fff3f3;border-radius:8px;padding:2px 6px;margin-
 @media (max-width:560px){.modes .mode.pickp{display:block;padding:12px 14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
+<style id="dd-safe-area">
+/* Sideways phones (2026-12-18): notch-safe padding, dvh with a vh fallback, and a landscape layout where a passage sits
+   beside its question. Portrait and desktop keep their layout. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.toast{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.passage{max-height:70vh;max-height:70dvh}
+.mbox{max-height:92vh;max-height:92dvh}
+@media (max-width:760px){.passage{max-height:46vh;max-height:46dvh}.passage.full{max-height:none}}
+.rpbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 12px;padding:8px 12px;border-radius:14px;background:#f6f3ff;border:1.5px solid var(--line);font-size:15px}
+.rpbar[hidden]{display:none}
+.rpbar .rp-streak{font-weight:800}
+.rpbar .dd-btn-quiet{min-height:44px;margin-left:auto}
+#pickCard.picked .rpbar{margin-bottom:10px}
+#srsline .ddr-panel{margin-top:4px}
+#srsline .ddr-sk i b{background:var(--lav-d)}
+@media (orientation:landscape) and (max-height:500px){
+  html,body{overflow-x:clip}
+  .wrap{padding:8px 12px}
+  .card{padding:12px 14px;margin-bottom:10px}
+  .logo{width:44px;height:44px}
+  header.top{gap:10px}
+  header.top h1{font-size:22px}
+  header.top .labels{display:none}
+  .dd-steps{margin-top:6px}
+  .modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  .mode{display:grid;grid-template-columns:42px 1fr;column-gap:12px;min-height:0;padding:10px 12px}
+  .mode .ic,.mode .ic img{width:42px;height:42px;margin:0;grid-row:span 2}
+  .mode b{font-size:17px}.mode span{font-size:13.5px}
+  .modes .mode.pickp{display:block}
+  .pgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start}
+  .pgrid>*{min-width:0}
+  .pgrid>.passage{position:sticky;top:6px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);font-size:15px;padding:10px 12px}
+  .passage .qfig{padding:4px}
+  .pfull{display:none!important}
+  .fb .fbrep{float:none;display:inline-block;margin:0 0 8px}.fb .pulse{width:56px;margin:-4px -4px 4px 8px}
+  body:has(#stage .opts) .ddfb-float{display:none!important}
+  .stem{font-size:17px;margin:4px 0 10px}
+  .opt .pick{padding:9px 12px;min-height:46px}
+  .qfig{cursor:zoom-in}
+  .qfig::after{content:"Tap the figure to zoom in";display:block;font-size:12px;color:var(--muted,#6b6585);margin-top:4px}
+  .qfig.big{cursor:zoom-out;text-align:left}.qfig.big::after{content:"Swipe sideways to see it all · tap to zoom out"}
+  .qfig.big svg{min-width:620px;max-width:none!important}
+  .modal{padding:6px calc(6px + env(safe-area-inset-right,0px)) 6px calc(6px + env(safe-area-inset-left,0px))}
+  .mbox{max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);padding:12px 14px 10px}
+  .eqsheet{columns:2 260px}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -280,10 +328,11 @@ details.why li.mine{background:#fff3f3;border-radius:8px;padding:2px 6px;margin-
     <a class="hublink" href="./">← MCAT Study Hub</a>
   </header>
   <ol class="dd-steps" aria-label="How to practice"><li><i>1</i><span>Pick a section</span></li><li><i>2</i><span>Pick a mode</span></li><li><i>3</i><span>Answer, then read the steps</span></li></ol>
-  <div class="dd-help"><div id="tourSlot"></div><details class="dd-tips" id="tipsBox"><summary>More tips</summary><ul><li>Pick a section, then a mode. The modes go in order: <b>Learn → Practice → Test yourself</b>.</li><li>Tap a choice, then <b>Check answer</b>. Read the steps, then tap <b>Next question →</b> under the explanation.</li><li>Tap ✕ to cross out a choice you ruled out. <b>Skip ↻</b> gives you a different question in Quick Drill.</li><li>🧪 <b>Periodic table</b> and ⚑ <b>Report</b> are at the top of each question.</li><li>Missed questions come back in <b>Review My Misses</b> after 1, 3 and 7 days.</li></ul></details></div>
+  <div class="dd-help"><div id="tourSlot"></div><details class="dd-tips" id="tipsBox"><summary>More tips</summary><ul><li>Pick a section, then a mode. The modes go in order: <b>Learn → Practice → Test yourself</b>.</li><li>Tap a choice, then <b>Check answer</b>. Read the steps, then tap <b>Next question →</b> under the explanation.</li><li>Tap ✕ to cross out a choice you ruled out. <b>Skip ↻</b> gives you a different question in Quick Drill.</li><li>🧪 <b>Periodic table</b> and ⚑ <b>Report</b> are at the top of each question.</li><li>Missed questions come back in <b>Review My Misses</b> the next day, then in 3 days. 📅 Practice every day to keep your day streak.</li></ul></details></div>
 </div>
 
 <div class="card" id="pickCard">
+  <div class="rpbar" id="rpBar" hidden></div>
   <div class="nowbar" id="nowBar"><div><span class="mini">You're practicing</span><b id="nowText"></b></div><button class="toolbtn chg" id="changeBtn" aria-expanded="true" aria-controls="pickBody">Change mode or topic</button></div>
   <div id="pickBody">
   <div id="nextBox"></div>
@@ -315,7 +364,7 @@ details.why li.mine{background:#fff3f3;border-radius:8px;padding:2px 6px;margin-
     </button>
     <button class="mode" data-mode="review">
       <div class="ic"><img src="https://itsdrdan.github.io/MCAT/assets/m_progress.webp" alt="" width="52" height="52"></div>
-      <b>Review My Misses</b><span>Missed questions, including passage questions, come back after 1, 3 and 7 days until they stick.</span>
+      <b>Review My Misses</b><span>Missed questions, including passage questions, come back the next day, then in 3 days, until you get them right twice.</span>
     </button>
     <h3 class="dd-group"><i>3</i>Test yourself <small>· timed, like test day</small></h3>
     <button class="mode" data-mode="timed">
@@ -382,6 +431,7 @@ details.why li.mine{background:#fff3f3;border-radius:8px;padding:2px 6px;margin-
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
 <script src="https://itsdrdan.github.io/games/track.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script>
+<script src="https://itsdrdan.github.io/games/brand/replay.v1.js" onerror="var s=document.createElement('script');s.src='../games/brand/replay.v1.js';document.head.appendChild(s)"></script><!-- shared replay: 📅 day streak, missed questions come back, skill bars (never edited; a change is a new version) -->
 <script>
 "use strict";
 /* ---------- Question bank loader ----------
@@ -535,14 +585,45 @@ const qid=q=>q.id||q.pid||"";
 const carsTag=q=>q&&q.c&&CATS[q.c]?` <span class="tag cars">${CATS[q.c].n.replace("CARS: ","")}</span>`:"";
 const skillTag=q=>q&&q.c&&CATS[q.c]&&CATS[q.c].s==="cars"?carsTag(q):q&&q.k&&SKILLS[q.k]?` <span class="tag sk" title="${SKILLD[q.k]} (tag is approximate)">${SKILLS[q.k]}</span>`:"";
 const DAY=864e5, SRS_GAP=[1,3,7];
-function srsUpdate(q,ok){
+/* ---------- 🔁 Review My Misses + 📅 day streak: the shared games/brand/replay.v1.js (ddReplay), saved as localStorage
+   "ddReplay.mcat". One list for Pre-Med Pulse and the hub's Daily 5. A miss comes back after 18 hours, then in 3 days;
+   two right answers fix it, with one check-up 7 days later; a miss at any point starts it over. Only the question ID is
+   saved, plus the bank file it lives in (data.c), so a review loads just that file. Skill bars: one per subject, from the
+   last 10 first tries. Timed sets and full-lengths only save their misses: nothing is added to a test, and a right
+   answer in a test doesn't move a review forward.
+   The older list (premedpulse_v2 .srs, 1/3/7 days) moves in once, keeping each question's due date and step
+   (b 0 → 0 rights, 1 → 1 right, 2 → the 7-day check-up), then empties. If replay.v1.js can't load, misses still go to
+   the old list, and they move in on the next visit that has it. ---------- */
+const RP_SUBJ=["gc","pm","oc","bc","cars","bio","beh"];
+const RP_CAN={gc:"answer general chemistry questions",pm:"answer physics and math questions",oc:"answer organic chemistry questions",bc:"answer biochemistry questions",cars:"read a CARS passage and answer its questions",bio:"answer biology questions",beh:"answer psychology and sociology questions"};
+const RP_OPT={id:"mcat",mistakesMax:2000,skills:s=>({label:SUBJ[s]?SUBJ[s].n:s,can:RP_CAN[s]||""})};
+let RPI=null;
+function replay(){ if(!RPI&&window.ddReplay){ rpMigrate(); RPI=ddReplay.create(Object.assign({onChange:()=>renderProgress()},RP_OPT)); } return RPI; }
+function rpMigrate(){
+  const old=S.srs||{}, ids=Object.keys(old); if(!ids.length) return;
+  const K="ddReplay."+RP_OPT.id, lim=Object.assign({},ddReplay.DEFAULTS,{mistakesMax:RP_OPT.mistakesMax}), now=Date.now();
+  let cur=null; try{ cur=JSON.parse(localStorage.getItem(K)||"null"); }catch(e){}
+  const add={v:1,mist:{},gone:{},fixed:{},skill:{},recent:{},days:{},resetAt:0};
+  ids.forEach((id,i)=>{ const r=old[id]||{}, b=Math.max(0,Math.min(2,+r.b||0)); add.mist[id]={k:id,s:"",d:null,slip:"",r:b,c:b>=2?1:0,n:1,at:now+i,due:+r.due||now,t:now+i}; });
+  try{ localStorage.setItem(K,JSON.stringify(ddReplay.merge(cur,add,lim))); S.srs={}; save(); }catch(e){}   // storage blocked: keep the old list
+}
+const chunkOf=id=>QBYID[id]?"q-"+QBYID[id].subj:PQBYID[id]?"p-"+PQBYID[id].p.s:"";
+function rpAnswer(q,ok,o){ const R=replay(), id=qid(q); if(!R||!id) return null; o=o||{};
+  const it=itemFromId(id), skill=o.blank?"":(it?it.subj:q.subj||""), data={c:chunkOf(id)};
+  if(o.test) return R.answer(ok?"":id,ok,{skill,data});   // a test only saves misses
+  const r=R.answer(id,ok,{skill,data});
+  if(r.checkup) toast("Cleared from Review My Misses ✔"); else if(r.fixed) toast("🔁 Fixed! Right twice. One last check-up in 7 days.");
+  return r; }
+function srsUpdate(q,ok,o){
+  if(replay()){ rpAnswer(q,ok,o); return; }
   const id=q&&qid(q); if(!id) return; const now=Date.now(), r=S.srs[id];   // single questions and passage questions
   if(!ok){ S.srs[id]={b:0,due:now+DAY}; return; }
   if(!r||r.due>now) return;              // only a due review moves it forward
   r.b++; if(r.b>=SRS_GAP.length){ delete S.srs[id]; toast("Cleared from Review My Misses ✔"); return; }
   r.due=now+SRS_GAP[r.b]*DAY;
 }
-const srsDue=()=>{const now=Date.now();return Object.keys(S.srs).filter(id=>S.srs[id].due<=now);};
+const srsDue=()=>{ const R=replay(); if(R) return R.due().map(x=>x.key); const now=Date.now(); return Object.keys(S.srs).filter(id=>S.srs[id].due<=now); };
+const srsCount=()=>{ const R=replay(); return R?R.mistakes().length:Object.keys(S.srs).length; };
 let curQ=null;
 /* Short fingerprint of a question's wording, so stats from before an edit aren't mixed with the new version. */
 function qver(q){ let h=2166136261>>>0; const s=String(q.q)+"|"+q.o.join("|"); for(const ch of s){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619)>>>0; } return h.toString(36); }
@@ -554,8 +635,8 @@ function evid(c){ const r=c.r||"", n=r.length, rc=n?r.split("1").length-1:0;
   if(c.a<5) return {t:"limited evidence so far",lvl:0,n,rc};
   if(n>=5){ const p=rc/n; return p>=.8?{t:`strong recent performance (${rc} of last ${n})`,lvl:3,n,rc}:p<.6?{t:`more practice recommended (${rc} of last ${n})`,lvl:1,n,rc}:{t:`getting there (${rc} of last ${n})`,lvl:2,n,rc}; }
   const p=c.c/c.a; return p>=.8?{t:"strong so far",lvl:3,n:c.a,rc:c.c}:p<.6?{t:"more practice recommended",lvl:1,n:c.a,rc:c.c}:{t:"getting there",lvl:2,n:c.a,rc:c.c}; }
-function record(subj,unit,ok,q,pick,order){
-  if(q){ logAns(q,ok,pick,order); const skk=q.c&&CATS[q.c]&&CATS[q.c].s==="cars"?q.c:q.k; if(skk){const sk=S.skills[skk]||(S.skills[skk]={a:0,c:0}); sk.a++; if(ok)sk.c++;} srsUpdate(q,ok);
+function record(subj,unit,ok,q,pick,order,test){
+  if(q){ logAns(q,ok,pick,order); const skk=q.c&&CATS[q.c]&&CATS[q.c].s==="cars"?q.c:q.k; if(skk){const sk=S.skills[skk]||(S.skills[skk]={a:0,c:0}); sk.a++; if(ok)sk.c++;} srsUpdate(q,ok,{test:!!test});
     try{ if(window.ddTrack) window.ddTrack({game:"mcat",course:"MCAT",mode:mode+" · "+SECN[SEC_OF[subj]],topic:SUBJ[subj].n+": "+SUBJ[subj].u[unit-1],correct:!!ok,item:qid(q),pick:(pick==null?"":pick),key:q.a,ver:qver(q)}); }catch(e){} }
   S.ans++; if(ok){S.cor++;S.streak++;S.xp+=10+Math.min(S.streak,10);S.best=Math.max(S.best,S.streak);}else{S.streak=0;S.xp+=2;}
   const c=S.subj[subj]||(S.subj[subj]={a:0,c:0}); c.a++; if(ok)c.c++;
@@ -581,9 +662,11 @@ function renderProgress(){
   const bar=(lab,tip,c,cl)=>{const p=Math.round(c.c/c.a*100);return `<div class="catbar ${cl}"><span title="${tip}">${lab}<small>${c.a} answered${c.a<5?" · limited evidence so far":""}</small></span><span class="track"><i style="width:${p}%"></i></span><span>${p}%</span></div>`;};
   $("#skillbars").innerHTML=(sk.length||ck.length?'<p class="mini">Science questions are tagged by the AAMC\'s four Scientific Inquiry &amp; Reasoning Skills; CARS questions by its three CARS skills. Tags are approximate.</p>'+sk.map(k=>bar(SKILLS[k],SKILLD[k],S.skills[k],"sk")).join("")+ck.map(k=>bar(CATS[k].n,CARSD[k],S.skills[k],"c")).join(""):'<p class="mini">Answer some questions to see your accuracy on each AAMC reasoning skill.</p>');
   renderCoverage(); renderNext(); renderWhy(); renderLog();
-  const nd=srsDue().length, nq=Object.keys(S.srs).length;
-  $("#srsline").innerHTML=nq?`<b>${nd}</b> missed question${nd===1?"":"s"} due for review now · ${nq} in your review queue. <button class="linkbtn" id="srsGo">Review My Misses</button>`:"";
-  const sg=$("#srsGo"); if(sg) sg.onclick=()=>{mode="review";document.querySelectorAll("#modes .mode").forEach(x=>x.classList.toggle("on",x.dataset.mode===mode));start();window.scrollTo({top:$("#stage").offsetTop-10,behavior:"smooth"});};
+  const R=replay(); renderRpBar();
+  if(R) R.panel($("#srsline"),{skills:RP_SUBJ,onReview:()=>{ goMode("review"); toStage(); }});
+  else { const nd=srsDue().length, nq=srsCount();
+    $("#srsline").innerHTML=nq?`<b>${nd}</b> missed question${nd===1?"":"s"} due for review now · ${nq} in your review queue. <button class="linkbtn" id="srsGo">Review My Misses</button>`:"";
+    const sg=$("#srsGo"); if(sg) sg.onclick=()=>{ goMode("review"); toStage(); }; }
   $("#catbars").innerHTML=rows.length?'<p class="mini">Weakest units first. Units with fewer than 5 answers come last, because a few questions can\'t show much yet. The percent is all-time; the note under each unit uses your most recent answers.</p>'+rows.map(k=>{const [s,u]=k.split(":"),c=S.units[k],p=Math.round(c.c/c.a*100);return `<div class="catbar ${cls[SEC_OF[s]]}"><span>${SUBJ[s].n}: ${SUBJ[s].u[u-1]}<small>${c.a} answered · ${evid(c).t}</small></span><span class="track"><i style="width:${p}%"></i></span><span>${p}%</span></div>`;}).join(""):'<p class="mini">Answer some questions to see your strong and weak units.</p>';
 }
 
@@ -596,7 +679,7 @@ function goMode(m,o){ o=o||{}; if(o.sec) sec=o.sec; if(o.subj!==undefined){ fSub
   renderFilters(); start(); setPicked(true,true); }
 function nextSteps(){
   const out=[], nd=srsDue().length;
-  if(nd) out.push({t:`Review ${nd} missed question${nd===1?"":"s"}`,w:"Due now on the 1, 3 and 7 day review schedule.",go:()=>goMode("review")});
+  if(nd) out.push({t:`Review ${nd} missed question${nd===1?"":"s"}`,w:"Due now. Misses come back the next day, then in 3 days, until you get them right twice.",go:()=>goMode("review")});
   const weak=Object.keys(S.units).filter(k=>SUBJ[k.split(":")[0]]).map(k=>({k,c:S.units[k],e:evid(S.units[k])})).filter(x=>x.e.lvl===1).sort((a,b)=>a.e.rc/a.e.n-b.e.rc/b.e.n)[0];
   if(weak){ const [s,u]=weak.k.split(":"); out.push({t:`Practice ${SUBJ[s].u[u-1]}`,w:`${SUBJ[s].n}: you got ${weak.e.rc} of your last ${weak.e.n} right in this unit.`,go:()=>goMode("drill",{sec:SEC_OF[s],subj:s,unit:String(u)})}); }
   const bySec={cp:0,cars:0,bb:0,ps:0}; for(const s in S.subj) if(SEC_OF[s]) bySec[SEC_OF[s]]+=S.subj[s].a;
@@ -662,7 +745,7 @@ function syncPressed(){ document.querySelectorAll("#secSeg button").forEach(x=>x
 function setPicked(on,scroll){ const c=$("#pickCard"); c.classList.toggle("picked",on); $("#changeBtn").setAttribute("aria-expanded",String(!on)); $("#nowText").textContent=nowLabel(); syncPressed(); if(scroll){ const y=c.getBoundingClientRect().top+scrollY-8; if(Math.abs(scrollY-y)>40) scrollTo({top:y,behavior:"smooth"}); } }
 $("#changeBtn").onclick=()=>{ const open=$("#pickCard").classList.contains("picked"); setPicked(!open,false); if(open) $("#modes .mode.on").focus(); };
 let resetArmed=false;
-$("#resetBtn").onclick=()=>{ if(!resetArmed){resetArmed=true;$("#resetBtn").textContent="Tap again to confirm reset";setTimeout(()=>{resetArmed=false;$("#resetBtn").textContent="Reset my progress";},4000);return;} resetArmed=false;$("#resetBtn").textContent="Reset my progress";S=fresh();save();clearExam();examNote();renderProgress();toast("Progress reset. Your study plan and Daily 5 streak on the hub are kept.");};
+$("#resetBtn").onclick=()=>{ if(!resetArmed){resetArmed=true;$("#resetBtn").textContent="Tap again to confirm reset";setTimeout(()=>{resetArmed=false;$("#resetBtn").textContent="Reset my progress";},4000);return;} resetArmed=false;$("#resetBtn").textContent="Reset my progress";S=fresh();save();if(replay())replay().reset();clearExam();examNote();renderProgress();toast("Progress reset. Your study plan and Daily 5 streak on the hub are kept.");};
 
 /* ---------- Shared question UI ---------- */
 function optionsHTML(q,order){
@@ -746,20 +829,29 @@ function showDrill(){
 
 /* ---------- Review My Misses (spaced repetition) ---------- */
 function startReview(){
-  reviewing=true;
+  reviewing=true; const R=replay();
   const due=srsDue().map(itemFromId).filter(Boolean);
-  const nq=Object.keys(S.srs).length;
+  const nq=srsCount();
   if(!due.length){
-    const next=Object.values(S.srs).map(r=>r.due).sort((a,b)=>a-b)[0];
-    stage.innerHTML=`<img class="pulse" style="float:right;width:110px;height:auto;margin-left:10px" src="${ART}pulse_${nq?"reading":"victory"}.webp" alt=""><h2 style="font-size:22px">Review My Misses</h2>
+    const next=R?R.counts().nextAt:Object.values(S.srs).map(r=>r.due).sort((a,b)=>a-b)[0];
+    const sum=R&&rvRound?R.summaryHTML({title:"Review done for today"}):""; rvRound=false;
+    stage.innerHTML=`<img class="pulse" style="float:right;width:110px;height:auto;margin-left:10px" src="${ART}pulse_${nq?"reading":"victory"}.webp" alt=""><h2 style="font-size:22px">Review My Misses</h2>${sum}
+    ${R?`<p class="rp-streak"><b>${R.streakText()}</b></p>`:""}
     <p>${nq?`Nothing is due right now. You have <b>${nq}</b> question${nq===1?"":"s"} waiting; the next one comes back <b>${new Date(next).toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"})}</b>.`:"No misses waiting. Any question you miss in Quick Drill, a passage, a timed set or a full-length lands here."}</p>
-    <div class="tip"><b>Professor Tip:</b> A missed question comes back after 1 day. Get it right and it returns in 3 days, then 7 days. Clear the 7-day check and it graduates. Miss it again at any point and it restarts at 1 day. Spacing reviews out like this is one of the best-tested ways to make things stick.</div>
+    <div class="tip"><b>Professor Tip:</b> A missed question comes back the next day. Get it right and it returns in 3 days. Get it right again and it's fixed, with one last check-up a week later. Miss it at any point and it starts over. Spacing reviews out like this is one of the best-tested ways to make things stick.</div>
     <div class="actions"><button class="btn main" id="toDrill">Go to Quick Drill</button></div>`;
     $("#toDrill").onclick=()=>{mode="drill";document.querySelectorAll("#modes .mode").forEach(x=>x.classList.toggle("on",x.dataset.mode===mode));start();};
     return;
   }
+  if(R&&!rvRound){ rvRound=true; R.roundStart("review"); }
   drillQ=shuffle(due); drillI=0; showDrill();
 }
+let rvRound=false;
+/* 📅 day streak and the misses due, at the top of the picker, where students start practice */
+function renderRpBar(){ const el=$("#rpBar"), R=replay(); if(!el) return; if(!R){ el.hidden=true; return; } el.hidden=false;
+  const c=R.counts(), wait=c.waiting+c.checkups;
+  el.innerHTML=`<span class="rp-streak">${R.streakText()}</span>`+(c.due?`<span><b>🔁 ${c.due} miss${c.due===1?"":"es"} due</b> <span class="mini">(back for another try)</span></span><button type="button" class="dd-btn-quiet" id="rpGo">🔁 Review my misses</button>`:`<span class="mini">${wait?`🔁 ${wait} saved miss${wait===1?"":"es"} · the next one comes back ${R.waitWords(c.nextAt-Date.now())}`:"🔁 Questions you miss come back here on later days"}</span>`);
+  const b=$("#rpGo"); if(b) b.onclick=()=>{ if(mode!=="review"&&!leaveOK()) return; goMode("review"); toStage(); }; }
 
 /* ---------- Passages ---------- */
 let curP=null,pI=0,pScore=0,pOrder=[];
@@ -912,7 +1004,7 @@ function showReview(){
 function finishBlock(){
   if(!T||T.done)return; T.done=true; clearInterval(T.iv);
   document.querySelectorAll(".modal").forEach(m=>m.remove());   // time ran out with a pop-up open (Navigation, shortcuts, periodic table): close it so the score screen shows
-  let score=0; T.items.forEach((it,k)=>{const ok=T.ans[k]===it.q.a; if(ok)score++; if(T.ans[k]!==null)record(it.subj,it.unit,ok,it.q,T.ans[k],T.orders[k]); else srsUpdate(it.q,false);});   // a blank goes to Review My Misses too, but isn't counted as answered
+  let score=0; T.items.forEach((it,k)=>{const ok=T.ans[k]===it.q.a; if(ok)score++; if(T.ans[k]!==null)record(it.subj,it.unit,ok,it.q,T.ans[k],T.orders[k],true); else srsUpdate(it.q,false,{test:true,blank:true});});   // a blank goes to Review My Misses too, but isn't counted as answered
   T.score=score; T.used=T.secs-Math.max(T.left,0);
   const xs=xSeen(); T.items.forEach(it=>{xs[it.p?it.p.id:qid(it.q)]=1;}); save();
   T.onDone(T);
@@ -1136,7 +1228,7 @@ const QBYID={}, PQBYID={};
 function indexBank(){ tagPids(); Q.forEach(q=>QBYID[q.id]=q); P.forEach(p=>p.qs.forEach(q=>PQBYID[q.pid]={q,p})); }
 indexBank();
 function itemFromId(id){ if(QBYID[id]){const q=QBYID[id];return {q,p:null,subj:q.subj,unit:q.unit};} const r=PQBYID[id]; return r?{q:r.q,p:r.p,subj:r.p.subj,unit:r.p.unit}:null; }
-function pruneSrs(){ if(!bankReady()) return; let ch=0; for(const id in S.srs){ if(!itemFromId(id)){ delete S.srs[id]; ch=1; } } if(ch) save(); }   // questions that no longer exist leave the review queue (only once every chunk has loaded)
+function pruneSrs(){ if(!bankReady()) return; const R=replay(); if(R) R.mistakes().forEach(m=>{ if(!itemFromId(m.key)) R.forget(m.key); }); let ch=0; for(const id in S.srs){ if(!itemFromId(id)){ delete S.srs[id]; ch=1; } } if(ch) save(); }   // questions that no longer exist leave the review queue (only once every chunk has loaded)
 function packB(B){return {items:B.items.map(it=>qid(it.q)),orders:B.orders,ans:B.ans,flag:B.flag,struck:B.struck,tq:B.tq,first:B.first,seen:B.seen,i:B.i,left:B.left,secs:B.secs,title:B.title,score:B.score,used:B.used};}
 function unpackB(o){const items=o.items.map(itemFromId); if(items.some(x=>!x))return null; return Object.assign({},o,{items});}
 function saveExam(){ if(!FL||!FL.real)return; try{ localStorage.setItem(XKEY,JSON.stringify({order:FL.order,k:FL.k,results:FL.results.map(r=>({sec:r.sec,B:packB(r.B)})),cur:T&&!T.done?packB(T):null,brk:BR?{left:BR.left,nx:BR.nx}:null,ts:Date.now()})); }catch(e){} }
@@ -1321,6 +1413,8 @@ function startEqs(){
 function chunksFor(){
   const qOf=list=>list.map(s=>"q-"+s), pAll=CHUNKS.p.map(s=>"p-"+s);
   if(mode==="eqs"||mode==="gym") return {need:[],some:false};
+  if(mode==="review"){ const R=replay(), due=R?R.due():null;   // load just the files the due misses live in
+    if(due&&due.every(x=>x.data&&ALLCHUNKS.includes(x.data.c))) return {need:[...new Set(due.map(x=>x.data.c))],some:false}; }
   if(mode==="review"||mode==="timed"||mode==="full"||mode==="real") return {need:ALLCHUNKS,some:false};
   if(mode==="passage"){ if(fSubj!=="any") return {need:Object.keys(SEC_SUBJ).filter(k=>k!=="all"&&SEC_SUBJ[k].includes(fSubj)).map(k=>"p-"+k),some:false}; return {need:sec==="all"?pAll:["p-"+sec],some:false}; }
   if(carsPassageMode()) return {need:["p-cars"],some:false};
@@ -1349,7 +1443,7 @@ function examNote(){ let n=$("#examNote"); const sv=mode!=="real"&&savedExam();
   n.innerHTML=`<b>You have a Full-Length Exam in progress</b> (Section ${Math.min(sv.k+1,4)}: ${SECN[sv.order[Math.min(sv.k,3)]]}). It's saved on this device. <button class="linkbtn" type="button" id="examGo">Go to my exam →</button>`;
   $("#examGo").onclick=()=>{ if(!leaveOK())return; const b=document.querySelector('#modes .mode[data-mode="real"]'); if(b) b.click(); toStage(); };
 }
-function startNow(){ examNote(); if(HL) for(const k in HL) delete HL[k];   /* each new set starts with clean passages */ carsDrill=false; if(T&&!T.done){clearInterval(T.iv);T=null;} curQ=null; if(BR&&BR.iv){clearInterval(BR.iv);BR=null;} FL=FL&&(mode==="full"||mode==="real")?FL:null; ({drill:startDrill,review:startReview,passage:startPassage,timed:startTimed,eqs:startEqs,full:startFull,gym:startGym,real:startReal})[mode](); }
+function startNow(){ if(mode!=="review") rvRound=false; examNote(); if(HL) for(const k in HL) delete HL[k];   /* each new set starts with clean passages */ carsDrill=false; if(T&&!T.done){clearInterval(T.iv);T=null;} curQ=null; if(BR&&BR.iv){clearInterval(BR.iv);BR=null;} FL=FL&&(mode==="full"||mode==="real")?FL:null; ({drill:startDrill,review:startReview,passage:startPassage,timed:startTimed,eqs:startEqs,full:startFull,gym:startGym,real:startReal})[mode](); }
 
 document.querySelectorAll("#modes .mode").forEach(x=>x.classList.toggle("on",x.dataset.mode===mode));
 if(["eqs","full","review","gym","real"].includes(mode)) $("#topicBox").classList.add("hidden");
@@ -1360,6 +1454,7 @@ window.onBankData=()=>{ indexBank();
   if(bankReady()){ pruneSrs(); renderFilters(); renderProgress(); registerOffline(); } };
 function loadRest(){ ALLCHUNKS.reduce((pr,n)=>pr.then(()=>loadChunk(n).catch(()=>{})),Promise.resolve()); }
 function registerOffline(){ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")) navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+addEventListener("ddreplay-ready",()=>{ replay(); renderProgress(); if(mode==="review"&&!curQ) start(); });   // the fallback copy of replay.v1.js arrived after this script
 renderFilters(); try{ const nb=Object.keys(S.badges).length; checkBadges(); if(Object.keys(S.badges).length!==nb) save(); }catch(e){} renderProgress(); start();   // badges earned in the hub's Daily 5 show up here
 setTimeout(loadRest,0);
 setPicked(["subj","unit","mode","section"].some(k=>params.has(k)),false);
@@ -1403,7 +1498,7 @@ function applyMark(act){
   host.querySelectorAll("mark.hl:empty,s.st:empty").forEach(x=>x.remove());
   HL[host.dataset.hl]=host.innerHTML; window.getSelection().removeAllRanges(); selbar.classList.add("hidden"); selRange=null;
 }
-stage.addEventListener("click",e=>{ const f=e.target.closest(".qfig"); if(f&&f.querySelector("svg")&&matchMedia("(max-width:600px)").matches&&!(window.getSelection&&!window.getSelection().isCollapsed)) f.classList.toggle("big"); });   // phones: tap a figure to read small axis labels
+stage.addEventListener("click",e=>{ const f=e.target.closest(".qfig"); if(f&&f.querySelector("svg")&&matchMedia("(max-width:600px), (orientation:landscape) and (max-height:500px)").matches&&!(window.getSelection&&!window.getSelection().isCollapsed)) f.classList.toggle("big"); });   // phones: tap a figure to read small axis labels
 stage.addEventListener("click",e=>{
   const m=e.target.closest("mark.hl,s.st"); if(!m)return; const host=m.closest("[data-hl]"); if(!host)return;
   if(window.getSelection&&!window.getSelection().isCollapsed)return;
@@ -1482,7 +1577,7 @@ document.addEventListener("click",e=>{
 });
 
 /* ---------- Backup file: the student's own copy of their progress; nothing is uploaded ---------- */
-const BK=["premedpulse_v2","premedpulse_exam","mcathub_daily_v1","mcathub_plan_v1"];
+const BK=["premedpulse_v2","premedpulse_exam","mcathub_daily_v1","mcathub_plan_v1","ddReplay.mcat"];
 $("#logMiss").onchange=renderLog;
 $("#bkSave").onclick=()=>{ save(); const data={}; BK.forEach(k=>{ try{ const v=localStorage.getItem(k); if(v!=null) data[k]=v; }catch(e){} });
   if(!Object.keys(data).length){ toast("Nothing is saved in this browser yet."); return; }
@@ -1511,12 +1606,13 @@ $("#bkFile").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(!f) 
 if(window.ddTour) ddTour.init({id:"premedpulse",button:"#tourSlot",isNew:()=>!S.ans,
   auto:()=>!params.get("mode")&&!params.get("section")&&!params.get("subj"),steps:[
   ["#tipsBox","Short on time? The three steps above are all you need. <b>More tips</b> has the rest: crossing out choices, Skip, the periodic table and Review My Misses."],
+  ["#rpBar","📅 <b>Day streak</b>: practice on any day to keep it going. A question you miss comes back the next day: when misses are due, <b>🔁 Review my misses</b> shows up here with how many."],
   ["#secSeg","Pick a section to practice, or keep <b>All 4 sections</b> for a mix."],
   ["#nowBar","This is what you're practicing now. Tap <b>Change mode or topic</b> to switch."],
-  ["#modes","The modes go in order: <b>Learn</b> (the Must-Know Sheet), then <b>Practice</b> (untimed, with an explanation after every question; <b>Review My Misses</b> brings misses back after 1, 3 and 7 days), then <b>Test yourself</b> (timed sets, up to a full-length exam)."],
+  ["#modes","The modes go in order: <b>Learn</b> (the Must-Know Sheet), then <b>Practice</b> (untimed, with an explanation after every question; <b>Review My Misses</b> brings misses back the next day, then in 3 days), then <b>Test yourself</b> (timed sets, up to a full-length exam)."],
   ["#topicBox","Want one topic? Open this to pick a subject, unit and level."],
   ["#stage","Your practice shows here. On a question, tap ✕ to cross out a choice you ruled out, then <b>Check answer</b> and read the steps. <b>Next question →</b> is right under the explanation. In Quick Drill, <b>Skip ↻</b> gives you a different question. 🧪 <b>Periodic table</b> and ⚑ <b>Report</b> are at the top."],
-  ["#progCard","<b>Your progress</b>: XP, streaks, accuracy by AAMC skill and topic, and achievements. <b>Back up or move my progress</b> takes it to another device. Saved on this device."]]});
+  ["#progCard","<b>Your progress</b>: XP, streaks, 🎯 a skill bar for each subject (your last 10 first tries), accuracy by AAMC skill and topic, and achievements. <b>Back up or move my progress</b> takes it to another device. Saved on this device."]]});
 
 </script>
 </body>

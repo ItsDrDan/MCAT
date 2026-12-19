@@ -55,10 +55,11 @@ Progress never leaves the device (the anonymous stats described below are separa
 | `premedpulse_exam` | A Full-Length Exam in progress |
 | `mcathub_daily_v1` | Daily 5 history and streak |
 | `mcathub_plan_v1` | The study plan and its checkmarks |
+| `ddReplay.mcat` | Review My Misses and the 📅 day streak (shared `games/brand/replay.v1.js`): missed question IDs with their next due time and bank file, per-subject skill bars, play days. Written by Pre-Med Pulse and the hub's Daily 5 |
 
 Fields added to `premedpulse_v2` in November 2026. All are optional, so older saved progress loads unchanged:
 - `units["gc:10"].r`: the last 12 results in that unit as a string of 1s and 0s. Drives "strong recent performance" and "more practice recommended".
-- `srs`: now also holds passage-question IDs (`<passage id>-q<n>`). IDs that no longer exist are dropped on load.
+- `srs`: now also holds passage-question IDs (`<passage id>-q<n>`). IDs that no longer exist are dropped on load. Since 2026-12-18 this list is only a fallback: Pre-Med Pulse moves it into `ddReplay.mcat` (keeping each due date and step) and empties it. A miss comes back after 18 hours, then in 3 days; two right answers fix it, with a check-up 7 days later. Timed sets and full-lengths only save misses.
 - `log`: the last 300 answers as `[id, right, pick]`, for "My recent answers".
 - `why`: the student's own reason for a miss, by question ID.
 - `tn`: timed sets finished.
